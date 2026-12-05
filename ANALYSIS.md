@@ -195,6 +195,23 @@ annotation resolves it.
   reseeds it. Hipparchus and commons-math are adaptors: the maintainers might
   consider a thrown exception from the wrapped `Random` to be intended.
 
+### Suggested fix
+
+Not proposed to the maintainers yet.
+
+Each entry point needs a `Random` that supports `setSeed` but does not say so.
+Fix: state it in the Javadoc and write `@SettableSeed` on the parameter and the
+field that stores it, so that the checker reports the client that passes an
+unseedable `Random`.
+
+Checked on junit-quickcheck only: with both annotations, `:66` and `:183` are
+no longer reported, and a client calling
+`new SourceOfRandomness(ThreadLocalRandom.current())` gets `[argument]`.
+
+Alternative where the library reseeds through its own method (JUNG, MOEA
+Framework, CDK): `random = new Random(seed)` instead of `random.setSeed(seed)`.
+It drops the client's generator and change the semantics. 
+
 ### False positives (2)
 
 **junit-quickcheck `SourceOfRandomness.java:183`.**
