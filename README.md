@@ -67,7 +67,7 @@ These decide nothing. They can be read and rerun.
 | `setup.sh` | Fetches each library at its commit, applies its annotations, and resolves its classpath |
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
 | `run-all.sh` | Runs the two scripts above on every library and writes `results/summary.tsv` |
-| `tools/SetSeedSites.java` | The javac plugin that `run.sh count` uses to find `setSeed` call sites |
+| `SetSeedSites.java` | The javac plugin that `run.sh count` uses to find `setSeed` call sites |
 
 ### 2. Results: output of the scripts
 

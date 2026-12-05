@@ -74,11 +74,11 @@ case $mode in
   count)
     release=$(release_tree)
     list_sources "$release/$src"
-    mkdir -p "$EVAL/work/tools" "$release/classes"
-    javac -d "$EVAL/work/tools" "$EVAL/tools/SetSeedSites.java" || exit 1
+    mkdir -p "$EVAL/work/counter" "$release/classes"
+    javac -d "$EVAL/work/counter" "$EVAL/SetSeedSites.java" || exit 1
     # The counter runs after javac has attributed each class, which javac skips under -proc:only,
     # so this is a full compilation.  Its class files are not needed.
-    javac "${common[@]}" -d "$release/classes" -cp "$cp" -processorpath "$EVAL/work/tools" \
+    javac "${common[@]}" -d "$release/classes" -cp "$cp" -processorpath "$EVAL/work/counter" \
       -processor SetSeedSites "@$sources" > "$EVAL/work/$subject.count.log" 2>&1
     grep -c ' error: ' "$EVAL/work/$subject.count.log" | sed 's/^/compile errors: /'
     grep '^SEEDSITE' "$EVAL/work/$subject.count.log" | cut -f2- | sed "s#$release/##" | sort -u \

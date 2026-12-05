@@ -85,7 +85,7 @@ clone.
 
 ## How much there is to check
 
-Counted by `./run.sh count`, using `tools/SetSeedSites.java`, a javac plugin
+Counted by `./run.sh count`, using `SetSeedSites.java`, a javac plugin
 that resolves every call (it is not a text search). Per-site lists are in
 `results/<subject>/sites.tsv`.
 
