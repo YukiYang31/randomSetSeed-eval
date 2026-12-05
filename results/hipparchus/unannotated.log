@@ -1,0 +1,18 @@
+hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:76: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+        delegate.setSeed(seed);
+                        ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:82: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+        delegate.setSeed(seed);
+                        ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:88: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+        delegate.setSeed(convertToLong(seed));
+                        ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+Note: hipparchus-core/src/main/java/org/hipparchus/analysis/differentiation/FieldDerivativeStructure.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+3 warnings

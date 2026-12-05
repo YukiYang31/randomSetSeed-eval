@@ -1,0 +1,99 @@
+# RandomSetSeed Checker: evaluation on seven libraries
+
+This repository runs the RandomSetSeed Checker on seven open-source Java
+libraries and records what it reports.
+
+## The checker
+
+The RandomSetSeed Checker is not yet part of a Checker Framework release. It
+is in two open pull requests, and this evaluation requires both:
+
+| Pull request | Contents | Commit used |
+|---|---|---|
+| [typetools/checker-framework#8792](https://github.com/typetools/checker-framework/pull/8792) | the checker | `8f71fb0c61` |
+| [typetools/jdk#305](https://github.com/typetools/jdk/pull/305) | its annotations in the annotated JDK | `b4ed129d403` |
+
+The branch of both pull requests is `seed-checker`, in
+`YukiYang31/checker-framework` and `YukiYang31/jdk`. The Checker Framework
+build uses the annotated JDK in the sibling directory `jdk`, so clone the two
+side by side and build:
+
+```sh
+git clone -b seed-checker https://github.com/YukiYang31/checker-framework.git
+git clone -b seed-checker --depth 1 https://github.com/YukiYang31/jdk.git
+(cd checker-framework && ./gradlew assembleForJavac)
+```
+
+The scripts here use `checker/bin/javac` and `checker/dist/checker-qual.jar`
+from that build. They look for it in `../checker-framework`, which is where it
+is if this repository is cloned next to the two above. Set the environment
+variable `CF` to use another location.
+
+## Reproducing
+
+```sh
+./run-all.sh
+```
+
+This fetches the seven libraries at fixed commits, counts and type-checks each
+one, and rewrites every file in `results/`. If the run reproduces, `git status`
+shows no change afterwards.
+
+To run one library: `./setup.sh`, then `./run.sh count <subject>` and
+`./run.sh check <subject>`. The subject names are in `subjects.txt`.
+
+### Other requirements
+
+| Tool | Version used | Used for |
+|---|---|---|
+| JDK (`java`, `javac` on the path) | 25 | running the checker and the counter |
+| git | 2.52 | fetching the libraries |
+| Maven | 3.9.9 | resolving each library's compile classpath |
+| [scc](https://github.com/boyter/scc) | 3.7.0 | counting code lines |
+
+## What is in this repository
+
+Everything here was written by an AI assistant (Claude) directed by the
+authors. The files are of three kinds, kept apart because they need different
+amounts of trust.
+
+### 1. Scripts and their fixed inputs
+
+These decide nothing. They can be read and rerun.
+
+| Path | Contents |
+|---|---|
+| `subjects.txt` | The seven libraries: repository, release tag, commit, and the directory that is checked |
+| `setup.sh` | Fetches each library at its commit, applies its annotations, and resolves its classpath |
+| `run.sh` | `count` describes one library; `check` runs the checker on it |
+| `run-all.sh` | Runs the two scripts above on every library and writes `results/summary.tsv` |
+| `tools/SetSeedSites.java` | The javac plugin that `run.sh count` uses to find `setSeed` call sites |
+
+### 2. Results: output of the scripts
+
+Nothing in `results/` was written or edited by hand or by the AI assistant.
+`./run-all.sh` regenerates all of it.
+
+| Path | Contents |
+|---|---|
+| `results/summary.tsv` | One row per library, and a total: every number below |
+| `results/<subject>/counts.tsv` | Java files, code lines, `setSeed` call sites, `Random` subclasses, calls that create an unseedable `Random`, declarations of type `Random` |
+| `results/<subject>/sites.tsv` | Each site behind those counts, with file and line |
+| `results/<subject>/unannotated.log` | Checker output on the library as released |
+| `results/<subject>/annotated.log` | Checker output with the annotations applied. Only the four annotated libraries have one. |
+
+Counts and line numbers are those of the released source, without annotations.
+
+### 3. Judgments made by the AI assistant
+
+These are claims, not measurements.
+
+| Path | Contents | How to check it |
+|---|---|---|
+| `annotations/<subject>.patch` | The 5 `@SettableSeed` annotations added to four libraries, as diffs against the release. No script generates or changes them; `setup.sh` applies them as they are. | Read the diffs. `ANALYSIS.md` gives the reason each one is true. |
+| `ANALYSIS.md` | The procedure, the classification of each remaining warning as a true or false positive, and the effort | Its counts are those of `results/summary.tsv`. Its reasons can be read against the library source in `subjects/`. |
+
+### Not kept
+
+`subjects/` (the fetched libraries) and `work/` (classpaths and file lists) are
+created by the scripts.

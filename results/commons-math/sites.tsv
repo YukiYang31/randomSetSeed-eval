@@ -1,0 +1,13 @@
+CALL	src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java:51	this	(implicit)	java.util.Random
+CALL	src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java:56	this	(implicit)	java.util.Random
+CALL	src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java:45	rng	java.util.Random	java.util.Random
+CALL	src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java:50	rng	java.util.Random	java.util.Random
+CALL	src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java:55	rng	java.util.Random	java.util.Random
+DECL	src/main/java/org/apache/commons/math3/random/RandomAdaptor.java:57	return	createAdaptor
+DECL	src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java:41	parameter	rng
+DECL	src/main/java/org/apache/commons/math3/stat/clustering/KMeansPlusPlusClusterer.java:256	parameter	random
+DECL	src/main/java/org/apache/commons/math3/stat/clustering/KMeansPlusPlusClusterer.java:62	field	random
+DECL	src/main/java/org/apache/commons/math3/stat/clustering/KMeansPlusPlusClusterer.java:74	parameter	random
+DECL	src/main/java/org/apache/commons/math3/stat/clustering/KMeansPlusPlusClusterer.java:84	parameter	random
+SUBCLASS	src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java:27	org.apache.commons.math3.random.JDKRandomGenerator	inherits setSeed
+SUBCLASS	src/main/java/org/apache/commons/math3/random/RandomAdaptor.java:27	org.apache.commons.math3.random.RandomAdaptor	overrides setSeed

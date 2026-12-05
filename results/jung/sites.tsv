@@ -1,0 +1,15 @@
+CALL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/EppsteinPowerLawGenerator.java:126	mRandom	java.util.Random	java.util.Random
+CALL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/ErdosRenyiGenerator.java:92	mRandom	java.util.Random	java.util.Random
+CALL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java:115	random	java.util.Random	java.util.Random
+CALL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java:165	this.random	java.util.Random	java.util.Random
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/cluster/VoltageClusterer.java:78	field	rand
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/BarabasiAlbertGenerator.java:87	field	mRandom
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/EppsteinPowerLawGenerator.java:31	field	mRandom
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/ErdosRenyiGenerator.java:31	field	mRandom
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java:103	parameter	random
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java:37	field	random
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/layout/util/RandomLocationTransformer.java:38	field	random
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/KMeansClusterer.java:45	field	rand
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java:35	field	random
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java:68	parameter	random
+DECL	jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java:88	parameter	random

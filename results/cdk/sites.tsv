@@ -1,0 +1,11 @@
+CALL	base/standard/src/main/java/org/openscience/cdk/fingerprint/Fingerprinter.java:355	rand	java.util.Random	java.util.Random
+CALL	base/standard/src/main/java/org/openscience/cdk/fingerprint/FingerprinterTool.java:161	rand	java.util.Random	java.util.Random
+CALL	base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:64	random	java.util.Random	java.util.Random
+DECL	base/standard/src/main/java/org/openscience/cdk/fingerprint/Fingerprinter.java:306	field	rand
+DECL	base/standard/src/main/java/org/openscience/cdk/fingerprint/FingerprinterTool.java:156	local	rand
+DECL	base/standard/src/main/java/org/openscience/cdk/graph/Permutor.java:71	field	random
+DECL	base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:138	parameter	rng
+DECL	base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:38	field	random
+DECL	base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:52	parameter	base_random
+DECL	base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:82	return	getRandom
+SUBCLASS	base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:34	org.openscience.cdk.math.RandomNumbersTool	inherits setSeed

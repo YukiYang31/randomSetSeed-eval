@@ -1,0 +1,17 @@
+# The subject programs, one per line:
+#
+#   name|GitHub repository|release tag|commit|pom directory|source directory
+#
+# commit            The commit that is fetched and checked.  The tag only documents which release
+#                   it is: a tag can be moved or deleted, and a commit hash cannot change.
+# pom directory     Directory of the Maven module whose compile classpath is used.  Empty for
+#                   MOEA Framework, which has no pom and ships its dependencies in lib/.
+# source directory  The directory that is counted and type-checked: the main source of the
+#                   module that contains the library's setSeed calls.
+junit-quickcheck|pholser/junit-quickcheck|junit-quickcheck-1.0|a238b138561bd7e613d95f434da3286d74bc550c|core|core/src/main/java
+jung|jrtom/jung|jung-2.1.1|8fcad72ea3023132fb4ddf904d230bc7096ac637|jung-algorithms|jung-algorithms/src/main/java
+jsprit|graphhopper/jsprit|v2.0.0|cc979d6542db87b55877ff1cf37c50d649b2c064|jsprit-core|jsprit-core/src/main/java
+hipparchus|Hipparchus-Math/hipparchus|5.0|3d7453207292e93c81fe737abb3a47491fa5a773|hipparchus-core|hipparchus-core/src/main/java
+commons-math|apache/commons-math|MATH_3_6_1|16abfe5de688cc52fb0396e0609cb33044b15653|.|src/main/java
+moeaframework|MOEAFramework/MOEAFramework|v5.1|59158b88e774dc854937db4360959fb14a6b85b6||src
+cdk|cdk/cdk|cdk-2.14.1|4253aa225f474a2a5b26ad9ed3ecf73262355693|base/standard|base/standard/src/main/java

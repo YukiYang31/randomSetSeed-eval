@@ -1,0 +1,8 @@
+CALL	hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:76	delegate	java.util.Random	java.util.Random
+CALL	hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:82	delegate	java.util.Random	java.util.Random
+CALL	hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:88	delegate	java.util.Random	java.util.Random
+DECL	hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:43	field	delegate
+DECL	hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:68	parameter	random
+DECL	hipparchus-core/src/main/java/org/hipparchus/random/RandomAdaptor.java:60	return	of
+SOURCE	hipparchus-core/src/main/java/org/hipparchus/util/FastMath.java:1063	java.util.concurrent.ThreadLocalRandom.current
+SUBCLASS	hipparchus-core/src/main/java/org/hipparchus/random/RandomAdaptor.java:33	org.hipparchus.random.RandomAdaptor	overrides setSeed

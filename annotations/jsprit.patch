@@ -1,0 +1,19 @@
+diff --git a/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java b/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java
+index ba5b241..da40a18 100644
+--- a/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java
++++ b/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java
+@@ -18,12 +18,13 @@
+ package com.graphhopper.jsprit.core.util;
+ 
+ import java.util.Random;
++import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
+ 
+ public class RandomNumberGeneration {
+ 
+     private static long DEFAULT_SEED = 4711L;
+ 
+-    private static Random random = new Random(DEFAULT_SEED);
++    private static @SettableSeed Random random = new Random(DEFAULT_SEED);
+ 
+     public static Random newInstance() {
+         return new Random(DEFAULT_SEED);

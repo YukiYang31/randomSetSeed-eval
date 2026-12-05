@@ -1,0 +1,15 @@
+jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:37: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+        random.setSeed(seed);
+                      ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:45: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+        random.setSeed(DEFAULT_SEED);
+                      ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+2 warnings

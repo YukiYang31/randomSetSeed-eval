@@ -1,0 +1,8 @@
+CALL	src/org/moeaframework/core/PRNG.java:66	random	java.util.Random	java.util.Random
+DECL	src/org/moeaframework/core/PRNG.java:41	field	random
+DECL	src/org/moeaframework/core/PRNG.java:74	parameter	random
+DECL	src/org/moeaframework/core/PRNG.java:83	return	getRandom
+DECL	src/org/moeaframework/parallel/util/ThreadLocalMersenneTwister.java:42	field	SEEDER
+DECL	src/org/moeaframework/parallel/util/ThreadLocalMersenneTwister.java:47	field	INSTANCE
+DECL	src/org/moeaframework/parallel/util/ThreadLocalMersenneTwister.java:83	return	getInstance
+SUBCLASS	src/org/moeaframework/parallel/util/ThreadLocalMersenneTwister.java:35	org.moeaframework.parallel.util.ThreadLocalMersenneTwister	overrides setSeed

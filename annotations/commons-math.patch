@@ -1,0 +1,21 @@
+diff --git a/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java b/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
+index 562cbdc..5c9490e 100644
+--- a/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
++++ b/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
+@@ -17,6 +17,7 @@
+ package org.apache.commons.math3.random;
+ 
+ import java.util.Random;
++import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
+ 
+ /**
+  * Extension of <code>java.util.Random</code> to implement
+@@ -24,7 +25,7 @@ import java.util.Random;
+  *
+  * @since 1.1
+  */
+-public class JDKRandomGenerator extends Random implements RandomGenerator {
++public @SettableSeed class JDKRandomGenerator extends Random implements RandomGenerator {
+ 
+     /** Serializable version identifier. */
+     private static final long serialVersionUID = -7745277476784028798L;

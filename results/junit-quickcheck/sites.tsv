@@ -1,0 +1,6 @@
+CALL	core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:183	delegate	java.util.Random	java.util.Random
+CALL	core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:66	delegate	java.util.Random	java.util.Random
+DECL	core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:379	return	delegate
+DECL	core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:53	field	delegate
+DECL	core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:63	parameter	delegate
+DECL	core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:75	return	toJDKRandom

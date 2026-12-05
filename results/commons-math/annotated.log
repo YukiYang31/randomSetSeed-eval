@@ -1,0 +1,25 @@
+src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java:62: warning: [argument] incompatible argument for parameter list of Collections.unmodifiableList.
+                Collections.unmodifiableList(copyList ? new ArrayList<T>(representation) : representation);
+                                                      ^
+  found   : @MaybeSettableSeed List<capture#01[ extends T[ extends @MaybeSettableSeed Object super @MaybeSettableSeed Void] super @SettableSeed Void]>
+  required: @MaybeSettableSeed List<?[ extends T[ extends @MaybeSettableSeed Object super @SettableSeed Void] super @SettableSeed Void]>
+src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java:45: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+                rng.setSeed((long) seed);
+                           ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java:50: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+                rng.setSeed(convertToLong(seed));
+                           ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java:55: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+                rng.setSeed(seed);
+                           ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+4 warnings

@@ -1,0 +1,6 @@
+Java files	841
+code lines	48389
+setSeed call sites	1
+Random subclasses	1
+calls of ThreadLocalRandom.current() or Random.from	0
+declarations of type Random	6

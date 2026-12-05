@@ -1,0 +1,6 @@
+src/org/moeaframework/core/PRNG.java:66: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+		random.setSeed(seed);
+		              ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+1 warning

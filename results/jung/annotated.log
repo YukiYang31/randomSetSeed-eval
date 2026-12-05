@@ -1,0 +1,13 @@
+jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java:165: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+		this.random.setSeed(seed);
+		                   ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java:115: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+        random.setSeed(seed);
+                      ^
+  found   : @MaybeSettableSeed Random
+  required: @SettableSeed Random
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 warnings
