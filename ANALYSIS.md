@@ -4,34 +4,41 @@ This file was written by an AI assistant. It interprets the script output in
 `results/`; see `README.md` for which files are measurements and which are
 judgments.
 
-Run on 2026-12-04, on JDK 25, with the RandomSetSeed Checker of these two
-pull requests:
+Last run on 2026-12-04, on JDK 25, with the RandomSetSeed Checker of these
+two pull requests:
 
 - [typetools/checker-framework#8792](https://github.com/typetools/checker-framework/pull/8792),
-  at commit `8f71fb0c61`
+  at commit `01126ae96d`
 - [typetools/jdk#305](https://github.com/typetools/jdk/pull/305), the
-  annotated JDK, at commit `b4ed129d403`
+  annotated JDK, at commit `d22fe498df9`
 
 The checker's own tests (`./gradlew RandomSetSeedTest`, 10 tests) pass.
 
 The two pull requests build on
 [typetools/checker-framework#8780](https://github.com/typetools/checker-framework/pull/8780)
 and [typetools/jdk#304](https://github.com/typetools/jdk/pull/304)
-with four changes. The first two are annotations in the annotated JDK.
+with three changes. The first is an annotation in the annotated JDK.
 
-- `Random.from` is polymorphic.
 - Every `SecureRandom` is `@SettableSeed`.
 - Any `new UnsupportedOperationException` in a `setSeed` implementation is
   reported, not only one that is the operand of a `throw` statement.
 - `this` stays `@SettableSeed` in a constructor of a class whose declaration
-  is `@SettableSeed`. Without this change, the checker reports one more
-  warning, a false positive, at commons-math `JDKRandomGenerator.java:46`.
+  is `@SettableSeed`. When this change was made, the checker without it
+  reported one more warning, a false positive, at commons-math
+  `JDKRandomGenerator.java:46`.
 
 The numbers below were first obtained with an earlier version of the checker
 (qualifier `@Seedable`, commit `7028e6bb4e`). All 14 runs (7 subjects,
-unannotated and annotated) were repeated twice and gave the same warnings
-each time: at checker commit `ad4f872e8f`, where the JDK annotations were in a
-stub file, and again after the annotations were moved into the annotated JDK.
+unannotated and annotated) were repeated at three later versions and gave
+the same warnings each time:
+
+- at checker commit `ad4f872e8f`, where the JDK annotations were in a stub
+  file;
+- at `8f71fb0c61` with JDK commit `b4ed129d403`, where the annotations are in
+  the annotated JDK and `Random.from` was polymorphic;
+- at the commits above, where `Random.from` returns `@MaybeSettableSeed`
+  again and the rules for `setSeed` overrides and `super.setSeed` are
+  stricter.
 
 ## Procedure
 
