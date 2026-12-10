@@ -8,7 +8,7 @@ Last run on 2026-12-04, on JDK 25, with the RandomSetSeed Checker of these
 two pull requests:
 
 - [typetools/checker-framework#8792](https://github.com/typetools/checker-framework/pull/8792),
-  at commit `01126ae96d`
+  at commit `1fb25944b1`
 - [typetools/jdk#305](https://github.com/typetools/jdk/pull/305), the
   annotated JDK, at commit `d22fe498df9`
 

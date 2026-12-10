@@ -10,7 +10,7 @@ is in two open pull requests, and this evaluation requires both:
 
 | Pull request | Contents | Commit used |
 |---|---|---|
-| [typetools/checker-framework#8792](https://github.com/typetools/checker-framework/pull/8792) | the checker | `01126ae96d` |
+| [typetools/checker-framework#8792](https://github.com/typetools/checker-framework/pull/8792) | the checker | `1fb25944b1` |
 | [typetools/jdk#305](https://github.com/typetools/jdk/pull/305) | its annotations in the annotated JDK | `d22fe498df9` |
 
 The branch of both pull requests is `seed-checker`, in

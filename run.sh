@@ -50,7 +50,7 @@ release_tree() {
 
 # Writes the list of Java files under directory $1 to $sources.
 list_sources() {
-  find "$1" -name '*.java' ! -name 'module-info.java' | sort > "$sources"
+  find "$1" -name '*.java' ! -name 'module-info.java' | LC_ALL=C sort > "$sources"
 }
 
 # Runs the checker on the source tree $1 and writes its output to $2.
@@ -81,7 +81,7 @@ case $mode in
     javac "${common[@]}" -d "$release/classes" -cp "$cp" -processorpath "$EVAL/work/counter" \
       -processor SetSeedSites "@$sources" > "$EVAL/work/$subject.count.log" 2>&1
     grep -c ' error: ' "$EVAL/work/$subject.count.log" | sed 's/^/compile errors: /'
-    grep '^SEEDSITE' "$EVAL/work/$subject.count.log" | cut -f2- | sed "s#$release/##" | sort -u \
+    grep '^SEEDSITE' "$EVAL/work/$subject.count.log" | cut -f2- | sed "s#$release/##" | LC_ALL=C sort -u \
       > "$out/sites.tsv"
     {
       # Code lines are non-blank, non-comment lines.
