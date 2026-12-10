@@ -64,7 +64,7 @@ These decide nothing. They can be read and rerun.
 | Path | Contents |
 |---|---|
 | `subjects.txt` | The seven libraries: repository, release tag, commit, and the directory that is checked |
-| `setup.sh` | Fetches each library at its commit, applies its annotations, and resolves its classpath |
+| `setup.sh` | Fetches each library at its commit and resolves its classpath |
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
 | `run-all.sh` | Runs the two scripts above on every library and writes `results/summary.tsv` |
 | `SetSeedSites.java` | The javac plugin that `run.sh count` uses to find `setSeed` call sites |
@@ -80,9 +80,10 @@ Nothing in `results/` was written or edited by hand or by the AI assistant.
 | `results/<subject>/counts.tsv` | Java files, code lines, `setSeed` call sites, `Random` subclasses, calls that create an unseedable `Random`, declarations of type `Random` |
 | `results/<subject>/sites.tsv` | Each site behind those counts, with file and line |
 | `results/<subject>/unannotated.log` | Checker output on the library as released |
-| `results/<subject>/annotated.log` | Checker output with the annotations applied. Only the four annotated libraries have one. |
+| `results/<subject>/annotated.log` | Checker output with `annotations/<subject>.patch` applied, run with `-AwarnUnneededSuppressions`. No warning means each remaining warning is suppressed and each suppression is needed. |
 
-Counts and line numbers are those of the released source, without annotations.
+Counts, `sites.tsv` and `unannotated.log` use the line numbers of the released
+source; `annotated.log` those of the patched source.
 
 ### 3. Judgments made by the AI assistant
 
@@ -90,7 +91,7 @@ These are claims, not measurements.
 
 | Path | Contents | How to check it |
 |---|---|---|
-| `annotations/<subject>.patch` | The 5 `@SettableSeed` annotations added to four libraries, as diffs against the release. No script generates or changes them; `setup.sh` applies them as they are. | Read the diffs. `ANALYSIS.md` gives the reason each one is true. |
+| `annotations/<subject>.patch` | Diffs against the release with the 5 `@SettableSeed` annotations (in four libraries) and one `@SuppressWarnings` for each warning that remains, commented `true positive` or `false positive`. No script generates or changes them; `run.sh` applies them as they are, and `run-all.sh` counts the annotations and the two kinds of comment. | Read the diffs. `ANALYSIS.md` gives the reason for each annotation and each classification. |
 | `ANALYSIS.md` | The procedure, the classification of each remaining warning as a true or false positive, and the effort | Its counts are those of `results/summary.tsv`. Its reasons can be read against the library source in `subjects/`. |
 
 ### Not kept

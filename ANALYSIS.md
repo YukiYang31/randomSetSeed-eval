@@ -26,9 +26,12 @@ at commit `1fb25944b1`, with the annotated JDK of
    pass `ThreadLocalRandom.current()`, which is not seedable, so the annotation
    would be false. The warning stays.
 4. Classify each warning that stays as a true positive (the call can throw
-   `UnsupportedOperationException`) or a false positive.
-
-No warning was suppressed.
+   `UnsupportedOperationException`) or a false positive, and suppress it with
+   one `@SuppressWarnings` on the enclosing method or constructor, commented
+   `// true positive: ...` or `// false positive: ...`
+   (in `annotations/<subject>.patch`, with the annotations).
+5. Run the checker on the annotated library with `-AwarnUnneededSuppressions`.
+   It reports no warning, so each suppression matches a warning.
 
 ## Summary
 

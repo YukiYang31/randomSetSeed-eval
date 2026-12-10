@@ -19,3 +19,15 @@ index 823adfa..f0bd61a 100644
          private final BitSet fp;
          private Map<String,Integer> feats;
          private final IAtomContainer mol;
+diff --git a/base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java b/base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java
+index da31551..2f8b6dd 100644
+--- a/base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java
++++ b/base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java
+@@ -59,6 +59,7 @@ public class RandomNumbersTool extends Random {
+      *
+      * @param new_seed the seed to be used by the random number generator.
+      */
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: random is client-supplied through setRandom(Random)
+     public static void setRandomSeed(long new_seed) {
+         randomSeed = new_seed;
+         random.setSeed(randomSeed);

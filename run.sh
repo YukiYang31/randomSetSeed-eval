@@ -7,12 +7,13 @@
 #                                results/<subject>/sites.tsv    each site that was counted
 #   ./run.sh check <subject>   runs the checker.  Writes
 #                                results/<subject>/unannotated.log   on the subject as released
-#                                results/<subject>/annotated.log     with the annotations of
+#                                results/<subject>/annotated.log     with the annotations and
+#                                                                    suppressions of
 #                                                                    annotations/<subject>.patch,
 #                                                                    if the subject has any
 #
-# Run setup.sh first.  The released source is read from the pinned commit in subjects/<subject>.
-# The annotated source is the working tree of that clone, where setup.sh applied the patch.
+# Run setup.sh first.  The released source is read from the pinned commit in subjects/<subject>;
+# the annotated source is that source with the patch applied.
 #
 # The environment variable CF names a built Checker Framework (default: ../checker-framework).
 # Requires javac, git and scc.
@@ -53,21 +54,23 @@ list_sources() {
   find "$1" -name '*.java' ! -name 'module-info.java' | LC_ALL=C sort > "$sources"
 }
 
-# Runs the checker on the source tree $1 and writes its output to $2.
+# Runs the checker on the source tree $1 and writes its output to $2.  Further arguments are
+# passed to javac.
 #   -Awarns     report checker errors as warnings, so that one run reports everything
 #   -proc:only  type-check but write no class files
 run_checker() {
-  local start
-  list_sources "$1/$src"
+  local tree=$1 log=$2 start
+  shift 2
+  list_sources "$tree/$src"
   start=$(date +%s)
   "$CF/checker/bin/javac" "${common[@]}" -proc:only \
     -cp "$cp:$CF/checker/dist/checker-qual.jar" \
-    -processor org.checkerframework.checker.randomsetseed.RandomSetSeedChecker -Awarns \
-    "@$sources" 2>&1 | sed "s#$1/##" > "$2"
-  echo "$(basename "$2"): $(($(date +%s) - start)) s," \
-    "$(grep -c ' error: ' "$2") compile errors," \
-    "$(grep -cE 'warning: \[' "$2") checker warnings"
-  grep -E 'warning: \[' "$2"
+    -processor org.checkerframework.checker.randomsetseed.RandomSetSeedChecker -Awarns "$@" \
+    "@$sources" 2>&1 | sed "s#$tree/##" > "$log"
+  echo "$(basename "$log"): $(($(date +%s) - start)) s," \
+    "$(grep -c ' error: ' "$log") compile errors," \
+    "$(grep -cE 'warning: \[' "$log") checker warnings"
+  grep -E 'warning: \[' "$log"
 }
 
 case $mode in
@@ -97,19 +100,19 @@ case $mode in
     rm -rf "$release"
     ;;
   check)
-    release=$(release_tree)
-    run_checker "$release" "$out/unannotated.log"
-    rm -rf "$release"
+    tree=$(release_tree)
+    run_checker "$tree" "$out/unannotated.log"
     patch=$EVAL/annotations/$subject.patch
     if [ -f "$patch" ]; then
-      # Reversing the patch must be possible, which means that it is applied.
-      if ! git -C "$root" apply --reverse --check "$patch"; then
-        echo "annotations/$subject.patch is not applied in subjects/$subject." \
-          "Delete that directory and rerun setup.sh." >&2
-        exit 1
-      fi
-      run_checker "$root" "$out/annotated.log"
+      # The tree is made a repository of its own so that git apply cannot resolve paths against
+      # an enclosing one.
+      git -C "$tree" init -q
+      git -C "$tree" apply "$patch" || exit 1
+      # A @SuppressWarnings that suppresses nothing is reported, so no warning in this run means
+      # that each suppression matches a warning.
+      run_checker "$tree" "$out/annotated.log" -AwarnUnneededSuppressions
     fi
+    rm -rf "$tree"
     ;;
   *) echo "unknown mode: $mode" >&2; exit 2 ;;
 esac

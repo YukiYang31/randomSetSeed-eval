@@ -23,20 +23,28 @@ warnings() {
 {
   printf 'subject\tJava files\tcode lines\tsetSeed call sites\tRandom subclasses'
   printf '\tcalls of ThreadLocalRandom.current() or Random.from\tdeclarations of type Random'
-  printf '\twarnings without annotations\tannotations\twarnings with annotations\n'
+  printf '\twarnings without annotations\t@SettableSeed annotations\ttrue positives\tfalse positives'
+  printf '\twarnings with annotations\n'
   for subject in $subjects; do
     dir=results/$subject
     printf '%s\t%s' "$subject" "$(cut -f2 "$dir/counts.tsv" | paste -s)"
-    printf '\t%s' "$(warnings "$dir/unannotated.log")"
+    log=$dir/unannotated.log
+    printf '\t%s' "$(warnings "$log")"
     patch=annotations/$subject.patch
     if [ -f "$patch" ]; then
       # Added lines that are not import statements: one @SettableSeed per annotation.
       annotations=$(grep '^+' "$patch" | grep -vE '^\+\+\+|^\+import ' | grep -o '@SettableSeed' | wc -l)
-      printf '\t%s\t%s\n' "$annotations" "$(warnings "$dir/annotated.log")"
+      # One @SuppressWarnings per warning, whose comment says whether it is a true positive.
+      tp=$(grep -c '^+.*@SuppressWarnings(.*// true positive' "$patch" || true)
+      fp=$(grep -c '^+.*@SuppressWarnings(.*// false positive' "$patch" || true)
+      log=$dir/annotated.log
     else
-      # No annotations: the annotated source is the released source.
-      printf '\t0\t%s\n' "$(warnings "$dir/unannotated.log")"
+      # No patch: the annotated source is the released source.
+      annotations=0
+      tp=0
+      fp=0
     fi
+    printf '\t%s\t%s\t%s\t%s\n' "$annotations" "$tp" "$fp" "$(warnings "$log")"
   done
 } | awk -F'\t' -v OFS='\t' '
   { print }

@@ -1,0 +1,12 @@
+diff --git a/src/org/moeaframework/core/PRNG.java b/src/org/moeaframework/core/PRNG.java
+index cfc0879..65a6848 100644
+--- a/src/org/moeaframework/core/PRNG.java
++++ b/src/org/moeaframework/core/PRNG.java
+@@ -62,6 +62,7 @@ public class PRNG {
+ 	 * 
+ 	 * @param seed the new seed
+ 	 */
++	@SuppressWarnings("randomsetseed:method.invocation") // true positive: random is client-supplied through PRNG.setRandom(Random)
+ 	public static synchronized void setSeed(long seed) {
+ 		random.setSeed(seed);
+ 	}

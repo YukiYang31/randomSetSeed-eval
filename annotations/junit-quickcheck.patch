@@ -1,0 +1,20 @@
+diff --git a/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java b/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java
+index 64cf426..4c083ea 100644
+--- a/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java
++++ b/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java
+@@ -60,6 +60,7 @@ public class SourceOfRandomness {
+      * @param delegate a JDK source of randomness, to which the new instance
+      * will delegate
+      */
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: delegate is the client's argument
+     public SourceOfRandomness(Random delegate) {
+         seed = delegate.nextLong();
+         this.delegate = delegate;
+@@ -178,6 +179,7 @@ public class SourceOfRandomness {
+      * @param seed value with which to seed this source of randomness
+      * @see java.util.Random#setSeed(long)
+      */
++    @SuppressWarnings("randomsetseed:method.invocation") // false positive: the constructor already called setSeed on the final field delegate
+     public void setSeed(long seed) {
+         this.seed = seed;
+         delegate.setSeed(seed);

@@ -1,0 +1,2 @@
+Note: hipparchus-core/src/main/java/org/hipparchus/analysis/differentiation/FieldDerivativeStructure.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.

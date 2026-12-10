@@ -1,5 +1,5 @@
 diff --git a/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java b/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java
-index ba5b241..da40a18 100644
+index ba5b241..6898f08 100644
 --- a/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java
 +++ b/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java
 @@ -18,12 +18,13 @@
@@ -17,3 +17,11 @@ index ba5b241..da40a18 100644
  
      public static Random newInstance() {
          return new Random(DEFAULT_SEED);
+@@ -41,6 +42,7 @@ public class RandomNumberGeneration {
+         reset(random);
+     }
+ 
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: random is the client's argument
+     public static void reset(Random random) {
+         random.setSeed(DEFAULT_SEED);
+     }

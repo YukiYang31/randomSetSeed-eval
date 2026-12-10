@@ -1,3 +1,15 @@
+diff --git a/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java b/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java
+index 0cb6b0c..26a91d5 100644
+--- a/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java
++++ b/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java
+@@ -56,6 +56,7 @@ public abstract class AbstractListChromosome<T> extends Chromosome {
+      * @param copyList if {@code true}, the representation will be copied, otherwise it will be referenced.
+      * @since 3.3
+      */
++    @SuppressWarnings("randomsetseed:argument") // false positive: the framework mistypes the conditional expression; no Random is involved
+     public AbstractListChromosome(final List<T> representation, final boolean copyList) {
+         checkValidity(representation);
+         this.representation =
 diff --git a/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java b/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
 index 562cbdc..5c9490e 100644
 --- a/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
@@ -19,3 +31,27 @@ index 562cbdc..5c9490e 100644
  
      /** Serializable version identifier. */
      private static final long serialVersionUID = -7745277476784028798L;
+diff --git a/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java b/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java
+index d4fb58a..9ee929e 100644
+--- a/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java
++++ b/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java
+@@ -41,16 +41,19 @@ public class RandomGeneratorFactory {
+     public static RandomGenerator createRandomGenerator(final Random rng) {
+         return new RandomGenerator() {
+             /** {@inheritDoc} */
++            @SuppressWarnings("randomsetseed:method.invocation") // true positive: rng is client-supplied through createRandomGenerator(Random)
+             public void setSeed(int seed) {
+                 rng.setSeed((long) seed);
+             }
+ 
+             /** {@inheritDoc} */
++            @SuppressWarnings("randomsetseed:method.invocation") // true positive: rng is client-supplied through createRandomGenerator(Random)
+             public void setSeed(int[] seed) {
+                 rng.setSeed(convertToLong(seed));
+             }
+ 
+             /** {@inheritDoc} */
++            @SuppressWarnings("randomsetseed:method.invocation") // true positive: rng is client-supplied through createRandomGenerator(Random)
+             public void setSeed(long seed) {
+                 rng.setSeed(seed);
+             }

@@ -1,0 +1,26 @@
+diff --git a/hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java b/hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java
+index 2d7cbad..5d3aef7 100644
+--- a/hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java
++++ b/hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java
+@@ -72,18 +72,21 @@ public class JDKRandomGenerator extends IntRandomGenerator implements Serializab
+ 
+     /** {@inheritDoc} */
+     @Override
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: delegate is client-supplied through JDKRandomGenerator(Random)
+     public void setSeed(int seed) {
+         delegate.setSeed(seed);
+     }
+ 
+     /** {@inheritDoc} */
+     @Override
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: delegate is client-supplied through JDKRandomGenerator(Random)
+     public void setSeed(long seed) {
+         delegate.setSeed(seed);
+     }
+ 
+     /** {@inheritDoc} */
+     @Override
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: delegate is client-supplied through JDKRandomGenerator(Random)
+     public void setSeed(int[] seed) {
+         delegate.setSeed(convertToLong(seed));
+     }
