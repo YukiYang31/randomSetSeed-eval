@@ -42,7 +42,7 @@ reproduces, `git status` shows no change afterwards, except in the
 GitHub at run time, the last commit being the latest on each library's
 default branch.
 
-A run takes about 16 minutes, 13 of them for Symja (630k lines; about 6.5
+A run takes about 13 minutes, 10 of them for Symja (630k lines; about 5
 minutes per checker run). The other eight take under a minute each.
 
 To run one library: `./setup.sh`, then `./run.sh count <subject>` and
