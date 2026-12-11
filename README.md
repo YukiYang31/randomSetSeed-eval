@@ -37,7 +37,9 @@ variable `CF` to use another location.
 
 This fetches the seven libraries at fixed commits, counts and type-checks each
 one, and rewrites every file in `results/`. If the run reproduces, `git status`
-shows no change afterwards.
+shows no change afterwards, except in the `GitHub stars` and `last commit`
+columns of `results/summary.tsv`: these are read from GitHub at run time, the
+last commit being the latest on each library's default branch.
 
 To run one library: `./setup.sh`, then `./run.sh count <subject>` and
 `./run.sh check <subject>`. The subject names are in `subjects.txt`.
@@ -47,7 +49,8 @@ To run one library: `./setup.sh`, then `./run.sh count <subject>` and
 | Tool | Version used | Used for |
 |---|---|---|
 | JDK (`java`, `javac` on the path) | 25 | running the checker and the counter |
-| git | 2.52 | fetching the libraries |
+| git | 2.52 | fetching the libraries and the date of their latest commit |
+| curl | 8.12 | reading each library's GitHub stars |
 | Maven | 3.9.9 | resolving each library's compile classpath |
 | [scc](https://github.com/boyter/scc) | 3.7.0 | counting code lines |
 

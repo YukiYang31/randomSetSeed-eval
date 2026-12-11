@@ -20,16 +20,32 @@ warnings() {
   grep -cE 'warning: \[' "$1" || true
 }
 
+# Writes work/github.tsv: each subject's GitHub stars and the date of the latest commit on its
+# default branch.  Both are read at run time, so they change from run to run.
+for subject in $subjects; do
+  repo=$(grep "^$subject|" subjects.txt | cut -d'|' -f2)
+  stars=$(curl -sf "https://api.github.com/repos/$repo" | grep -m1 '"stargazers_count"' | tr -dc 0-9)
+  [ -n "$stars" ] || { echo "cannot read the stars of $repo from the GitHub API" >&2; exit 1; }
+  # Fetches only the latest commit object, without its tree.
+  tmp=$(mktemp -d)
+  git init -q "$tmp"
+  git -C "$tmp" fetch -q --depth 1 --filter=tree:0 "https://github.com/$repo.git" HEAD
+  last_commit=$(git -C "$tmp" log -1 --format=%cs FETCH_HEAD)
+  rm -rf "$tmp"
+  printf '%s\t%s\t%s\n' "$subject" "$stars" "$last_commit"
+done > work/github.tsv
+
 {
-  printf 'subject\tJava files\tcode lines\tsetSeed call sites\tRandom subclasses'
+  printf 'subject\trepository\tGitHub stars\tlast commit'
+  printf '\tJava files\tcode lines\tsetSeed call sites\tRandom subclasses'
   printf '\tcalls of ThreadLocalRandom.current() or Random.from\tdeclarations of type Random'
-  printf '\twarnings without annotations\t@SettableSeed annotations\ttrue positives\tfalse positives'
-  printf '\twarnings with annotations\n'
+  printf '\twarnings without annotations\t@SettableSeed annotations\ttrue positives\tfalse positives\n'
   for subject in $subjects; do
     dir=results/$subject
-    printf '%s\t%s' "$subject" "$(cut -f2 "$dir/counts.tsv" | paste -s)"
-    log=$dir/unannotated.log
-    printf '\t%s' "$(warnings "$log")"
+    repo=$(grep "^$subject|" subjects.txt | cut -d'|' -f2)
+    printf '%s\thttps://github.com/%s\t%s' "$subject" "$repo" "$(grep "^$subject	" work/github.tsv | cut -f2-)"
+    printf '\t%s' "$(cut -f2 "$dir/counts.tsv" | paste -s)"
+    printf '\t%s' "$(warnings "$dir/unannotated.log")"
     patch=annotations/$subject.patch
     if [ -f "$patch" ]; then
       # Added lines that are not import statements: one @SettableSeed per annotation.
@@ -37,19 +53,24 @@ warnings() {
       # One @SuppressWarnings per warning, whose comment says whether it is a true positive.
       tp=$(grep -c '^+.*@SuppressWarnings(.*// true positive' "$patch" || true)
       fp=$(grep -c '^+.*@SuppressWarnings(.*// false positive' "$patch" || true)
-      log=$dir/annotated.log
     else
-      # No patch: the annotated source is the released source.
+      # No patch: nothing was annotated or classified.
       annotations=0
       tp=0
       fp=0
     fi
-    printf '\t%s\t%s\t%s\t%s\n' "$annotations" "$tp" "$fp" "$(warnings "$log")"
+    printf '\t%s\t%s\t%s\n' "$annotations" "$tp" "$fp"
   done
-} | awk -F'\t' -v OFS='\t' '
+} | awk -F'\t' -v OFS='\t' -v first=5 '
+  # Columns before column first are not counts and get no total.
   { print }
-  NR > 1 { for (i = 2; i <= NF; i++) total[i] += $i }
-  END { printf "total"; for (i = 2; i <= NF; i++) printf "\t%d", total[i]; printf "\n" }
+  NR > 1 { for (i = first; i <= NF; i++) total[i] += $i }
+  END {
+    printf "total"
+    for (i = 2; i < first; i++) printf "\t"
+    for (i = first; i <= NF; i++) printf "\t%d", total[i]
+    printf "\n"
+  }
 ' > results/summary.tsv
 
 echo "== results/summary.tsv"
