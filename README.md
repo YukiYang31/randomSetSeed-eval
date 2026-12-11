@@ -48,6 +48,16 @@ minutes per checker run). The other eight take under a minute each.
 To run one library: `./setup.sh`, then `./run.sh count <subject>` and
 `./run.sh check <subject>`. The subject names are in `subjects.txt`.
 
+### Checking the true positives
+
+`reproduce/run.sh [subject...]` shows that each true positive throws. For
+each subject it compiles a small client, `reproduce/<subject>/Repro.java`,
+with the library's source at the checked commit, and makes each client call
+with `new Random()`, `ThreadLocalRandom.current()` and `Random.from(...)`.
+The last two must throw `UnsupportedOperationException` from the line the
+checker warned about. Run `./setup.sh` first. `reproduce/run.sh` is not part
+of `run-all.sh`, writes no files, and takes under a minute.
+
 ### Other requirements
 
 | Tool | Version used | Used for |
@@ -75,6 +85,8 @@ These decide nothing. They can be read and rerun.
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
 | `run-all.sh` | Runs the two scripts above on every library and writes `summary.csv` |
 | `SetSeedSites.java` | The javac plugin that `run.sh count` uses to find `setSeed` call sites |
+| `reproduce/run.sh` | Shows that each true positive throws `UnsupportedOperationException`; not run by `run-all.sh` |
+| `reproduce/Harness.java`, `reproduce/<subject>/Repro.java` | The check each client call must pass, and the client calls, one per true positive |
 
 ### 2. Results: output of the scripts
 

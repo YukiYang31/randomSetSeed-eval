@@ -41,9 +41,8 @@ at commit `1fb25944b1`, with the annotated JDK of
 - 19 warnings on the unannotated code.
 - 2 warnings resolved by 2 `@SettableSeed` annotations in 2 files.
 - 11 true-positive warnings, all `setSeed` calls on a `Random` that a client
-  supplies through a public constructor or method. Each was made to throw
-  `UnsupportedOperationException`, in code that is unchanged at these commits
-  (see "True positives").
+  supplies through a public constructor or method. `reproduce/run.sh` makes
+  each one throw `UnsupportedOperationException`.
 - 6 false positives.
 - The latest releases had 25 warnings and 14 true positives; 5 of those are
   gone by December 1, and 2 new ones appeared (see "The latest releases").
@@ -187,30 +186,20 @@ annotation resolves it.
 | Symja | `EvalEngine.java:7818`, in `EvalEngine.setSeed(long)` | `EvalEngine.setRandom(Random)` | 2 |
 | Symja | `RandomFunctions.java:1469`, in the built-in `SeedRandom` | `EvalEngine.setRandom(Random)` | 2 |
 
-- **Each call throws.** Each was made to throw with `ThreadLocalRandom.current()`
-  and with `Random.from(...)`, and not with `new Random()`, in one of three
-  ways. None of the warned methods differs between the code run and the
-  checked commit.
-  - Seven (junit-quickcheck, jsprit, Hipparchus, MOEA Framework, CDK): a separate
-    program, `setseed-repro/run.sh` (not in this directory), runs client code
-    against the latest released jars, and the stack trace of each
-    `UnsupportedOperationException` names the warned line. The warned files
-    of jsprit, Hipparchus and CDK are identical at the checked commits;
-    junit-quickcheck's gained `@SuppressFBWarnings` annotations, and MOEA
-    Framework's `PRNG` gained two `nextLong` methods.
-  - JUNG: against classes compiled from the checked commit.
-    `KleinbergSmallWorld.builder().random(ThreadLocalRandom.current())` throws
-    at `:91`. `random(Random)` assigns the field before it throws, so a client
-    that catches that exception and then calls `randomSeed` gets a second
-    `UnsupportedOperationException`, at `:81`.
-  - Symja: against classes compiled from commit `2db86e7` (2026-12-06), whose
-    two warned files differ from the checked commit only in comments and a
-    field unrelated to `Random`, with the client program not kept.
-    `engine.setRandom(r); engine.setSeed(42)` throws in `EvalEngine.setSeed`.
-    Evaluating `seedrandom[42]` after `setRandom(r)` throws in
-    `SeedRandom.evaluate` (the JVM's exception log, `-Xlog:exceptions`, shows
-    it), but Symja's evaluator catches it, prints `SeedRandom: null` and
-    returns `$Aborted` instead of `42`.
+- **Each call throws.** `reproduce/run.sh` compiles a small client per
+  subject, `reproduce/<subject>/Repro.java`, with the checked commit's source,
+  and runs each client call three times. With `new Random()` it succeeds; with
+  `ThreadLocalRandom.current()` and with `Random.from(...)` it throws
+  `UnsupportedOperationException` from the warned line. It is not part of
+  `run-all.sh`.
+  - JUNG `:81`: `random(Random)` assigns the field before it throws, so a
+    client that catches that exception and then calls `randomSeed` gets a
+    second `UnsupportedOperationException`, at `:81`.
+  - Symja `:1469`: the client calls the evaluator of the built-in
+    `SeedRandom` directly. Through the engine, a client does not see the
+    exception: `EvalEngine`'s evaluation loop catches every
+    `UnsupportedOperationException`, prints its message (`SeedRandom: null`)
+    and aborts the evaluation.
 - **11 warnings, 7 public entry points, 7 classes.** Hipparchus has three
   warnings (the `int`, `long` and `int[]` overloads of `setSeed`) behind one
   entry point; JUNG and Symja have two each.
