@@ -50,9 +50,8 @@ at commit `1fb25944b1`, with the annotated JDK of
 - 25 warnings on the unannotated code.
 - 6 warnings resolved by 5 `@SettableSeed` annotations in 5 files.
 - 14 true-positive warnings, all `setSeed` calls on a `Random` that a client
-  supplies through a public constructor or method. Each was made to throw
-  `UnsupportedOperationException`: 12 on the released jars, Symja's 2 on
-  classes compiled from its pinned commit.
+  supplies through a public constructor or method. `reproduce/run.sh` makes
+  each one throw `UnsupportedOperationException`.
 - 5 false positives.
 
 ## Subject programs
@@ -198,20 +197,17 @@ annotation resolves it.
 | Symja | `EvalEngine.java:7826`, in `EvalEngine.setSeed(long)` | `EvalEngine.setRandom(Random)` | 2 |
 | Symja | `RandomFunctions.java:1469`, in the built-in `SeedRandom` | `EvalEngine.setRandom(Random)` | 2 |
 
-- **Each call throws.** A separate program, `setseed-repro/run.sh` (not in
-  this directory), runs client code against the
-  released jars. With `new Random()` every call succeeds. With
-  `ThreadLocalRandom.current()` and with `Random.from(...)`, the stack trace
-  of the `UnsupportedOperationException` names each of the 12 lines above
-  before Symja's.
-- **Symja, run by hand.** Symja has no release of the pinned commit, so its
-  classes were compiled from it and called with the same three kinds of
-  `Random` (the client program was not kept). `engine.setRandom(r);
-  engine.setSeed(42)` throws at `:7826`. Evaluating `seedrandom[42]` after
-  `setRandom(r)` throws at `:1469` (the JVM's exception log,
-  `-Xlog:exceptions`, shows it thrown in `SeedRandom.evaluate`), but Symja's
-  evaluator catches it, prints `SeedRandom: null` and returns `$Aborted`
-  instead of `42`.
+- **Each call throws.** `reproduce/run.sh` compiles a small client per
+  subject, `reproduce/<subject>/Repro.java`, with the checked commit's source,
+  and runs each client call three times. With `new Random()` it succeeds; with
+  `ThreadLocalRandom.current()` and with `Random.from(...)` it throws
+  `UnsupportedOperationException` from the warned line. It is not part of
+  `run-all.sh`.
+  - Symja `:1469`: the client calls the evaluator of the built-in
+    `SeedRandom` directly. Through the engine, a client does not see the
+    exception: `EvalEngine`'s evaluation loop catches every
+    `UnsupportedOperationException`, prints its message (`SeedRandom: null`)
+    and aborts the evaluation.
 - **14 warnings, 10 public entry points, 10 classes.** Hipparchus and
   commons-math each have three warnings (the `int`, `long` and `int[]`
   overloads of `setSeed`) behind one entry point; Symja has two.
