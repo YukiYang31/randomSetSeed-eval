@@ -1,0 +1,17 @@
+DECL	common/src/main/java/io/netty/util/SecureObjectIdentityHash.java:127	parameter	random
+DECL	common/src/main/java/io/netty/util/SecureObjectIdentityHash.java:133	parameter	random
+DECL	common/src/main/java/io/netty/util/SecureObjectIdentityHash.java:142	parameter	random
+DECL	common/src/main/java/io/netty/util/SecureObjectIdentityHash.java:48	field	random
+DECL	common/src/main/java/io/netty/util/SecureObjectIdentityHash.java:66	parameter	random
+DECL	common/src/main/java/io/netty/util/internal/InternalThreadLocalMap.java:269	return	random
+DECL	common/src/main/java/io/netty/util/internal/PlatformDependent.java:1446	return	threadLocalRandom
+DECL	common/src/main/java/io/netty/util/internal/ThreadLocalRandom.java:267	return	current
+DECL	common/src/main/java/io/netty/util/internal/ThreadLocalRandom.java:90	local	random
+SOURCE	common/src/main/java/io/netty/util/ResourceLeakDetector.java:284	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	common/src/main/java/io/netty/util/ResourceLeakDetector.java:495	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	common/src/main/java/io/netty/util/concurrent/ConcurrentSkipListIntObjMultimap.java:665	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	common/src/main/java/io/netty/util/concurrent/ConcurrentSkipListIntObjMultimap.java:667	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	common/src/main/java/io/netty/util/internal/MacAddressUtil.java:133	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	common/src/main/java/io/netty/util/internal/NativeLibraryLoader.java:369	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	common/src/main/java/io/netty/util/internal/PlatformDependent.java:1448	java.util.concurrent.ThreadLocalRandom.current
+SUBCLASS	common/src/main/java/io/netty/util/internal/ThreadLocalRandom.java:62	io.netty.util.internal.ThreadLocalRandom	overrides setSeed

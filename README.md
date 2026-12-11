@@ -1,6 +1,6 @@
-# RandomSetSeed Checker: evaluation on seven libraries
+# RandomSetSeed Checker: evaluation on nine libraries
 
-This repository runs the RandomSetSeed Checker on seven open-source Java
+This repository runs the RandomSetSeed Checker on nine open-source Java
 libraries and records what it reports.
 
 ## The checker
@@ -35,11 +35,14 @@ variable `CF` to use another location.
 ./run-all.sh
 ```
 
-This fetches the seven libraries at fixed commits, counts and type-checks each
+This fetches the nine libraries at fixed commits, counts and type-checks each
 one, and rewrites every file in `results/`. If the run reproduces, `git status`
 shows no change afterwards, except in the `GitHub stars` and `last commit`
 columns of `results/summary.tsv`: these are read from GitHub at run time, the
 last commit being the latest on each library's default branch.
+
+A run takes about 16 minutes, 13 of them for Symja (648k lines; about 6.5
+minutes per checker run). The other eight take under a minute each.
 
 To run one library: `./setup.sh`, then `./run.sh count <subject>` and
 `./run.sh check <subject>`. The subject names are in `subjects.txt`.
@@ -51,7 +54,7 @@ To run one library: `./setup.sh`, then `./run.sh count <subject>` and
 | JDK (`java`, `javac` on the path) | 25 | running the checker and the counter |
 | git | 2.52 | fetching the libraries and the date of their latest commit |
 | curl | 8.12 | reading each library's GitHub stars |
-| Maven | 3.9.9 | resolving each library's compile classpath |
+| Maven | 3.9.9 | resolving each library's compile classpath, and generating Netty's collection classes |
 | [scc](https://github.com/boyter/scc) | 3.7.0 | counting code lines |
 
 ## What is in this repository
@@ -66,8 +69,8 @@ These decide nothing. They can be read and rerun.
 
 | Path | Contents |
 |---|---|
-| `subjects.txt` | The seven libraries: repository, release tag, commit, and the directory that is checked |
-| `setup.sh` | Fetches each library at its commit and resolves its classpath |
+| `subjects.txt` | The nine libraries: repository, release tag, commit, the directory that is checked, and how to resolve its classpath |
+| `setup.sh` | Fetches each library at its commit and resolves its classpath. Symja's classpath excludes its own modules, which `run.sh` compiles from the pinned source; resolving it still downloads their SNAPSHOT jars. |
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
 | `run-all.sh` | Runs the two scripts above on every library and writes `results/summary.tsv` |
 | `SetSeedSites.java` | The javac plugin that `run.sh count` uses to find `setSeed` call sites |
@@ -99,5 +102,5 @@ These are claims, not measurements.
 
 ### Not kept
 
-`subjects/` (the fetched libraries) and `work/` (classpaths and file lists) are
-created by the scripts.
+`subjects/` (the fetched libraries, and Netty's generated source) and `work/`
+(classpaths and file lists) are created by the scripts.

@@ -1,0 +1,169 @@
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:20: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+common/src/main/java/io/netty/util/internal/CleanerJava9.java:20: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:20: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+common/src/main/java/io/netty/util/internal/CleanerJava9.java:20: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:20: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+common/src/main/java/io/netty/util/internal/CleanerJava9.java:20: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:74: warning: Unsafe is internal proprietary API and may be removed in a future release
+    static final Unsafe UNSAFE;
+                 ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:74: warning: Unsafe is internal proprietary API and may be removed in a future release
+    static final Unsafe UNSAFE;
+                 ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:74: warning: Unsafe is internal proprietary API and may be removed in a future release
+    static final Unsafe UNSAFE;
+                 ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:97: warning: Unsafe is internal proprietary API and may be removed in a future release
+        Unsafe unsafe;
+        ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:110: warning: Unsafe is internal proprietary API and may be removed in a future release
+                        final Field unsafeField = Unsafe.class.getDeclaredField("theUnsafe");
+                                                  ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:142: warning: Unsafe is internal proprietary API and may be removed in a future release
+                unsafe = (Unsafe) maybeUnsafe;
+                          ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:152: warning: Unsafe is internal proprietary API and may be removed in a future release
+                final Unsafe finalUnsafe = unsafe;
+                      ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:158: warning: Unsafe is internal proprietary API and may be removed in a future release
+                            Class<? extends Unsafe> cls = finalUnsafe.getClass();
+                                            ^
+common/src/main/java/io/netty/util/internal/PlatformDependent0.java:216: warning: Unsafe is internal proprietary API and may be removed in a future release
+                final Unsafe finalUnsafe = unsafe;
+                      ^
+error: DefaultTypeHierarchy: unexpected combination:  type1: [LONG class org.checkerframework.framework.type.AnnotatedTypeMirror$AnnotatedPrimitiveType] @MaybeSettableSeed long  type2: [ARRAY class org.checkerframework.framework.type.AnnotatedTypeMirror$AnnotatedArrayType] @MaybeSettableSeed Object @MaybeSettableSeed []
+    visitHistory = VisitHistory( {} )
+  ; The Checker Framework crashed.  Please report the crash.  Version: Checker Framework 4.5.1-SNAPSHOT, branch seed-checker, 2026-12-05, commit 1fb2594. 
+  Compilation unit: common/src/main/java/io/netty/util/internal/CleanerJava24Linker.java
+  Last visited tree at line 217 column 31:
+                  return (long) INVOKE_MALLOC.invokeExact(size);
+  Exception: java.lang.Throwable; java.lang.Throwable
+  	at org.checkerframework.javacutil.BugInCF.<init>(BugInCF.java:26)
+  	at org.checkerframework.framework.type.visitor.AtmComboVisitor.defaultAction(AtmComboVisitor.java:66)
+  	at org.checkerframework.framework.type.visitor.AbstractAtmComboVisitor.visitPrimitive_Array(AbstractAtmComboVisitor.java:387)
+  	at org.checkerframework.framework.util.AtmCombo.accept(AtmCombo.java:443)
+  	at org.checkerframework.framework.type.DefaultTypeHierarchy.isSubtype(DefaultTypeHierarchy.java:304)
+  	at org.checkerframework.framework.type.DefaultTypeHierarchy.isSubtype(DefaultTypeHierarchy.java:154)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.commonAssignmentCheck(BaseTypeVisitor.java:4641)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.commonAssignmentCheck(BaseTypeVisitor.java:4611)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.checkArguments(BaseTypeVisitor.java:5214)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitMethodInvocation(BaseTypeVisitor.java:2798)
+  	at org.checkerframework.checker.randomsetseed.RandomSetSeedVisitor.visitMethodInvocation(RandomSetSeedVisitor.java:306)
+  	at org.checkerframework.checker.randomsetseed.RandomSetSeedVisitor.visitMethodInvocation(RandomSetSeedVisitor.java:65)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCMethodInvocation.accept(JCTree.java:1876)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scanAndReduce(TreeScanner.java:95)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitTypeCast(TreeScanner.java:740)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitTypeCast(BaseTypeVisitor.java:4114)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitTypeCast(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCTypeCast.accept(JCTree.java:2259)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitReturn(TreeScanner.java:546)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitReturn(BaseTypeVisitor.java:3460)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitReturn(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCReturn.accept(JCTree.java:1780)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scan(TreeScanner.java:110)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitBlock(TreeScanner.java:271)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCBlock.accept(JCTree.java:1148)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scanAndReduce(TreeScanner.java:95)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitTry(TreeScanner.java:437)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCTry.accept(JCTree.java:1523)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scan(TreeScanner.java:110)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitBlock(TreeScanner.java:271)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCBlock.accept(JCTree.java:1148)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scanAndReduce(TreeScanner.java:95)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitMethod(TreeScanner.java:223)
+  	at org.checkerframework.framework.source.SourceVisitor.visitMethod(SourceVisitor.java:112)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.processMethodTree(BaseTypeVisitor.java:1153)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitMethod(BaseTypeVisitor.java:1043)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitMethod(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCMethodDecl.accept(JCTree.java:992)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scanAndReduce(TreeScanner.java:95)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scan(TreeScanner.java:110)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scanAndReduce(TreeScanner.java:118)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitClass(TreeScanner.java:202)
+  	at org.checkerframework.framework.source.SourceVisitor.visitClass(SourceVisitor.java:100)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.processClassTree(BaseTypeVisitor.java:692)
+  	at org.checkerframework.checker.randomsetseed.RandomSetSeedVisitor.processClassTree(RandomSetSeedVisitor.java:223)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitClass(BaseTypeVisitor.java:606)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitClass(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCClassDecl.accept(JCTree.java:899)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:92)
+  	at org.checkerframework.framework.source.SourceVisitor.scan(SourceVisitor.java:94)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:452)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.scan(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scanAndReduce(TreeScanner.java:95)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scan(TreeScanner.java:110)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.scanAndReduce(TreeScanner.java:118)
+  	at jdk.compiler/com.sun.source.util.TreeScanner.visitClass(TreeScanner.java:202)
+  	at org.checkerframework.framework.source.SourceVisitor.visitClass(SourceVisitor.java:100)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.processClassTree(BaseTypeVisitor.java:692)
+  	at org.checkerframework.checker.randomsetseed.RandomSetSeedVisitor.processClassTree(RandomSetSeedVisitor.java:223)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitClass(BaseTypeVisitor.java:606)
+  	at org.checkerframework.common.basetype.BaseTypeVisitor.visitClass(BaseTypeVisitor.java:200)
+  	at jdk.compiler/com.sun.tools.javac.tree.JCTree$JCClassDecl.accept(JCTree.java:899)
+  	at jdk.compiler/com.sun.source.util.TreePathScanner.scan(TreePathScanner.java:66)
+  	at org.checkerframework.framework.source.SourceVisitor.visit(SourceVisitor.java:88)
+  	at org.checkerframework.framework.source.SourceChecker.typeProcess(SourceChecker.java:1408)
+  	at org.checkerframework.javacutil.AbstractTypeProcessor$AttributionTaskListener.finished(AbstractTypeProcessor.java:196)
+  	at jdk.compiler/com.sun.tools.javac.api.ClientCodeWrapper$WrappedTaskListener.finished(ClientCodeWrapper.java:876)
+  	at jdk.compiler/com.sun.tools.javac.api.MultiTaskListener.finished(MultiTaskListener.java:133)
+  	at jdk.compiler/com.sun.tools.javac.main.JavaCompiler.flow(JavaCompiler.java:1423)
+  	at jdk.compiler/com.sun.tools.javac.main.JavaCompiler.flow(JavaCompiler.java:1380)
+  	at jdk.compiler/com.sun.tools.javac.main.JavaCompiler.compile(JavaCompiler.java:968)
+  	at jdk.compiler/com.sun.tools.javac.main.Main.compile(Main.java:319)
+  	at jdk.compiler/com.sun.tools.javac.main.Main.compile(Main.java:178)
+  	at jdk.compiler/com.sun.tools.javac.Main.compile(Main.java:66)
+  	at jdk.compiler/com.sun.tools.javac.Main.main(Main.java:52)
+common/src/main/java/io/netty/util/internal/CleanerJava9.java:48: warning: Unsafe is internal proprietary API and may be removed in a future release
+                        Class<? extends Unsafe> unsafeClass = PlatformDependent0.UNSAFE.getClass();
+                                        ^
+common/src/main/java/io/netty/util/internal/WeakIdentityHashMap.java:365: warning: [type.anno.before.modifier] write type annotation @NotNull immediately before type, after modifiers [private, final]
+        private final EntrySet<K, V> entries;
+                                     ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use or override a deprecated API that is marked for removal.
+Note: Recompile with -Xlint:removal for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 error
+17 warnings

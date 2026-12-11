@@ -1,0 +1,13 @@
+diff --git a/common/src/main/java/io/netty/util/internal/WeakIdentityHashMap.java b/common/src/main/java/io/netty/util/internal/WeakIdentityHashMap.java
+index 82c3203..94a9df6 100644
+--- a/common/src/main/java/io/netty/util/internal/WeakIdentityHashMap.java
++++ b/common/src/main/java/io/netty/util/internal/WeakIdentityHashMap.java
+@@ -360,6 +360,8 @@ public final class WeakIdentityHashMap<K, V> extends AbstractMap<K, V> {
+         }
+     }
+ 
++    // On the class: on the field, the suppression would change the order of its annotations.
++    @SuppressWarnings("randomsetseed:type.anno.before.modifier") // false positive: a style warning about where @NotNull is written on field entries; no Random is involved
+     private static final class KeySet<K, V> extends AbstractSet<K> {
+         @NotNull
+         private final EntrySet<K, V> entries;

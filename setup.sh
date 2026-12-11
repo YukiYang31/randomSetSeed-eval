@@ -4,7 +4,9 @@
 # For each subject:
 #   1. fetches its pinned commit into subjects/<name> (skipped if subjects/<name> already exists);
 #   2. checks that subjects/<name> is at the pinned commit;
-#   3. writes its compile classpath to work/<name>.cp.
+#   3. writes its compile classpath to work/<name>.cp, running Maven with the subject's Maven
+#      arguments from subjects.txt.  With -am, each module of the reactor writes that file in
+#      turn, and the module of the source directory, which depends on the others, writes it last.
 #
 # Requires git and Maven.  Nothing is built: run.sh calls javac directly.
 
@@ -12,7 +14,7 @@ set -eu
 cd "$(dirname "$0")"
 mkdir -p subjects work
 
-grep -v '^#' subjects.txt | while IFS='|' read -r name repo tag commit pomdir _; do
+grep -v '^#' subjects.txt | while IFS='|' read -r name repo tag commit pomdir _ mvnargs _; do
   if [ ! -d "subjects/$name" ]; then
     git init -q "subjects/$name"
     git -C "subjects/$name" remote add origin "https://github.com/$repo.git"
@@ -26,7 +28,7 @@ grep -v '^#' subjects.txt | while IFS='|' read -r name repo tag commit pomdir _;
   fi
   if [ -n "$pomdir" ]; then
     (cd "subjects/$name/$pomdir" \
-      && mvn -q -B dependency:build-classpath -DincludeScope=compile \
+      && mvn -q -B $mvnargs dependency:build-classpath -DincludeScope=compile \
         -Dmdep.outputFile="$OLDPWD/work/$name.cp" > "$OLDPWD/work/$name.mvn.log" 2>&1)
   fi
   echo "$name $actual"

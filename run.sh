@@ -26,7 +26,7 @@ CF=${CF:-$EVAL/../checker-framework}
 mode=${1:-}
 subject=${2:-}
 row=$(grep "^$subject|" subjects.txt) || { echo "unknown subject: $subject" >&2; exit 2; }
-IFS='|' read -r _ _ _ _ pomdir src <<< "$row"
+IFS='|' read -r _ _ _ _ pomdir src _ sourcepath <<< "$row"
 root=$EVAL/subjects/$subject
 out=$EVAL/results/$subject
 
@@ -39,6 +39,10 @@ fi
 mkdir -p "$out" "$EVAL/work"
 sources=$EVAL/work/$subject.sources
 common=(-encoding UTF-8 -nowarn -Xlint:none -Xmaxerrs 10000 -Xmaxwarns 10000)
+# Directories of the source path are in the clone, which setup.sh leaves as released.
+if [ -n "$sourcepath" ]; then
+  common+=(-sourcepath "$root/${sourcepath//:/:$root/}")
+fi
 
 # Copies the released source (the pinned commit, without annotations) to a new temporary
 # directory and prints that directory's name.
@@ -84,8 +88,10 @@ case $mode in
     javac "${common[@]}" -d "$release/classes" -cp "$cp" -processorpath "$EVAL/work/counter" \
       -processor SetSeedSites "@$sources" > "$EVAL/work/$subject.count.log" 2>&1
     grep -c ' error: ' "$EVAL/work/$subject.count.log" | sed 's/^/compile errors: /'
-    grep '^SEEDSITE' "$EVAL/work/$subject.count.log" | cut -f2- | sed "s#$release/##" | LC_ALL=C sort -u \
-      > "$out/sites.tsv"
+    # Sites in the source path are compiled too; only those in the source directory are kept.
+    grep '^SEEDSITE' "$EVAL/work/$subject.count.log" | cut -f2- \
+      | awk -F'\t' -v dir="$release/$src/" 'index($2, dir) == 1' | sed "s#$release/##" \
+      | LC_ALL=C sort -u > "$out/sites.tsv"
     {
       # Code lines are non-blank, non-comment lines.
       scc --no-cocomo --no-complexity -i java -f csv "$release/$src" \

@@ -1,0 +1,40 @@
+diff --git a/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java b/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java
+index 68d3d1a..dde9d0c 100644
+--- a/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java
++++ b/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java
+@@ -1445,6 +1445,7 @@ public final class RandomFunctions {
+   private static final class SeedRandom extends AbstractFunctionEvaluator {
+ 
+     @Override
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: engine.getRandom() is client-supplied through EvalEngine.setRandom(Random)
+     public IExpr evaluate(final IAST ast, EvalEngine engine) {
+       long seedValue = ast.arg1().toLongDefault();
+       if (seedValue <= 0L) {
+diff --git a/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java b/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java
+index 3b93f3c..a6441f6 100644
+--- a/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java
++++ b/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java
+@@ -1249,6 +1249,7 @@ public class EvalEngine implements Serializable {
+    */
+   @SuppressFBWarnings(value = "DMI_RANDOM_USED_ONLY_ONCE",
+       justification = "long-lived engine Random, reseeded to record its seed")
++  @SuppressWarnings("randomsetseed:method.invocation") // false positive: fRandom still holds the new Random() of its initializer
+   public EvalEngine(String sessionID, int recursionLimit, int iterationLimit, PrintStream outStream,
+       PrintStream errorStream, boolean relaxedSyntax) {
+     fRandomSeed = fRandom.nextLong();
+@@ -2006,6 +2007,7 @@ public class EvalEngine implements Serializable {
+     return engine;
+   }
+ 
++  @SuppressWarnings("randomsetseed:method.invocation") // false positive: engine is new, so its fRandom holds the new Random() of its initializer
+   public synchronized EvalEngine copyInit() {
+     EvalEngine engine = new EvalEngine();
+     engine.fRandomSeed = fRandom.nextLong();
+@@ -7821,6 +7823,7 @@ public class EvalEngine implements Serializable {
+ 
+ 
+ 
++  @SuppressWarnings("randomsetseed:method.invocation") // true positive: fRandom is client-supplied through setRandom(Random)
+   public void setSeed(long seed) {
+     fRandomSeed = seed;
+     fRandom.setSeed(seed);
