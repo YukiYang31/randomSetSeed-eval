@@ -159,8 +159,6 @@ releases".
   Symja without the checker took 26 s (measured once, on commit `2db86e7`, five
   days later), so on Symja the checker costs about 15 times as much as javac.
   javac alone was not measured on the others.
-- One test, `checker/tests/randomsetseed/Generics.java`, was added because of
-  this evaluation.
 
 ### Annotations (2)
 
