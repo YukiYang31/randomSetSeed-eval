@@ -1,14 +1,14 @@
-symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:1255: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:1247: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
     fRandom.setSeed(fRandomSeed);
                    ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:2012: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:2004: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
     engine.fRandom.setSeed(engine.fRandomSeed);
                           ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:7826: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:7818: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
     fRandom.setSeed(seed);
                    ^
   found   : @MaybeSettableSeed Random

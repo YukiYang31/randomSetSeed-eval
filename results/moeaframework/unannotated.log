@@ -3,4 +3,19 @@ src/org/moeaframework/core/PRNG.java:66: warning: [method.invocation] call to se
 		              ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-1 warning
+src/org/moeaframework/util/ReflectionUtils.java:361: warning: [type.arguments.not.inferred] Could not infer type arguments for MatchedParameter constructor
+					matchedParameters[i] = new MatchedParameter<>(array, array, distance);
+					                       ^
+  unsatisfiable constraint: @MaybeSettableSeed Object <: capture#07 extends @MaybeSettableSeed Object
+  From complementary bound: use of T from new MatchedParameter<>(array, array, distance) = capture#07 extends @MaybeSettableSeed Object
+  use of T from new MatchedParameter<>(array, array, distance) <= capture#07 extends @MaybeSettableSeed Object
+  inference type: org.moeaframework.util.ReflectionUtils.MatchedParameter<T,R> <: @MaybeSettableSeed MatchedParameter<capture#07 extends @MaybeSettableSeed Object, capture#08 extends @MaybeSettableSeed Object>
+  inference type: org.moeaframework.util.ReflectionUtils.MatchedParameter<T,R> -> @MaybeSettableSeed MatchedParameter<capture#07 extends @MaybeSettableSeed Object, capture#08 extends @MaybeSettableSeed Object>
+  From: Constraint between method call type and target type for method call:new MatchedParameter<>(array, array, distance)
+  @MaybeSettableSeed Object <: capture#08 extends @MaybeSettableSeed Object
+  From complementary bound: use of R from new MatchedParameter<>(array, array, distance) = capture#08 extends @MaybeSettableSeed Object
+  use of R from new MatchedParameter<>(array, array, distance) <= capture#08 extends @MaybeSettableSeed Object
+  inference type: org.moeaframework.util.ReflectionUtils.MatchedParameter<T,R> <: @MaybeSettableSeed MatchedParameter<capture#07 extends @MaybeSettableSeed Object, capture#08 extends @MaybeSettableSeed Object>
+  inference type: org.moeaframework.util.ReflectionUtils.MatchedParameter<T,R> -> @MaybeSettableSeed MatchedParameter<capture#07 extends @MaybeSettableSeed Object, capture#08 extends @MaybeSettableSeed Object>
+  From: Constraint between method call type and target type for method call:new MatchedParameter<>(array, array, distance)
+2 warnings

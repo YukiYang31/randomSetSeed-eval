@@ -1,7 +1,7 @@
 CALL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java:1469	random	java.util.Random	java.util.Random
-CALL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:1255	fRandom	java.util.Random	java.util.Random
-CALL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:2012	engine.fRandom	java.util.Random	java.util.Random
-CALL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:7826	fRandom	java.util.Random	java.util.Random
+CALL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:1247	fRandom	java.util.Random	java.util.Random
+CALL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:2004	engine.fRandom	java.util.Random	java.util.Random
+CALL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:7818	fRandom	java.util.Random	java.util.Random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ClosedFormDistributions.java:1457	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ClosedFormDistributions.java:1615	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ClosedFormDistributions.java:1759	parameter	random
@@ -9,9 +9,9 @@ DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/b
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ClosedFormDistributions.java:1847	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ClosedFormDistributions.java:1891	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ClosedFormDistributions.java:2067	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/EvaluationControlFunctions.java:224	local	outer
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/EvaluationControlFunctions.java:234	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/EvaluationControlFunctions.java:234	return	copy
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/EvaluationControlFunctions.java:223	local	outer
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/EvaluationControlFunctions.java:233	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/EvaluationControlFunctions.java:233	return	copy
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/KernelMixtureDistribution.java:251	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ProcessDistributions.java:248	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/ProcessDistributions.java:407	parameter	random
@@ -48,41 +48,41 @@ DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/b
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java:839	parameter	tlr
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java:845	parameter	tlr
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java:969	local	tlr
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:10806	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1101	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:11065	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:11255	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1183	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1523	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:10701	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1081	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:10960	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:11150	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1163	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1484	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:172	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1923	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:193	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:1962	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:212	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:2164	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:2702	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:2902	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:3224	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:3571	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:2125	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:2628	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:2828	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:3150	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:3497	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:367	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:3882	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4108	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4298	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4508	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4923	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4980	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:3808	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4034	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4224	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4434	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4844	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:4901	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:543	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:5655	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:6064	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:6299	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:6617	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:6882	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:7364	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:7390	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:5576	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:5985	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:6220	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:6512	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:6777	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:7259	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:7285	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:757	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:7851	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:8648	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:8907	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:944	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:7746	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:8543	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:8802	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsContinousDistribution.java:924	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDerivedDistributions.java:1184	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDerivedDistributions.java:1224	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDerivedDistributions.java:1759	parameter	random
@@ -90,27 +90,27 @@ DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/b
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDerivedDistributions.java:2294	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDerivedDistributions.java:2390	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDerivedDistributions.java:83	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1018	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1251	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1403	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1667	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1728	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1883	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1001	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1234	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1386	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1650	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1711	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:1866	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:193	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2156	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2324	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2446	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2607	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2780	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2934	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:3096	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:3227	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:3435	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2122	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2290	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2412	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2573	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2746	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:2900	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:3062	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:3193	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:3401	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsDiscreteDistributions.java:708	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5222	local	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5421	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5507	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5523	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5184	local	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5383	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5469	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsFunctions.java:5485	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsNumericDistributions.java:1018	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StatisticsNumericDistributions.java:1136	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StochasticProcesses.java:1354	parameter	random
@@ -119,16 +119,15 @@ DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/b
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/StochasticProcesses.java:1594	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/SystemDistributions.java:562	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/SystemDistributions.java:827	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:1071	local	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:2096	local	tlr
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:2153	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:624	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:676	local	tlr
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:799	local	tlr
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:1091	field	fRandom
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:6176	return	getRandom
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:6185	parameter	random
-DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/interfaces/IASTDataset.java:153	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:1589	local	tlr
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:1646	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:515	local	tlr
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:642	local	tlr
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:914	local	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:1083	field	fRandom
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:6168	return	getRandom
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java:6177	parameter	random
+DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/interfaces/IASTDataset.java:161	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/interfaces/statistics/IRandomVariate.java:14	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/numbertheory/GF2Solver.java:235	local	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/numbertheory/Primality.java:91	field	random
@@ -162,10 +161,10 @@ DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/r
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/sympy/ntheory/ResidueNTheory.java:779	parameter	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/sympy/ntheory/ResidueNTheory.java:794	local	random
 DECL	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/sympy/plotting/Series.java:51	field	jitter
-SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:1071	java.util.concurrent.ThreadLocalRandom.current
-SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:2096	java.util.concurrent.ThreadLocalRandom.current
-SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:676	java.util.concurrent.ThreadLocalRandom.current
-SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:799	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:1589	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:515	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:642	java.util.concurrent.ThreadLocalRandom.current
+SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/CompareUtil.java:914	java.util.concurrent.ThreadLocalRandom.current
 SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/polynomials/longexponent/ExprPolynomialRing.java:223	java.util.concurrent.ThreadLocalRandom.current
 SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/polynomials/symbolicexponent/SymbolicPolynomialRing.java:285	java.util.concurrent.ThreadLocalRandom.current
 SOURCE	symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/sympy/ntheory/ResidueNTheory.java:794	java.util.concurrent.ThreadLocalRandom.current

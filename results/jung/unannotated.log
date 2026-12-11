@@ -1,23 +1,13 @@
-jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java:165: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
-		this.random.setSeed(seed);
-		                   ^
+jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java:81: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+      this.random.setSeed(seed);
+                         ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/EppsteinPowerLawGenerator.java:126: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
-        mRandom.setSeed(seed);
-                       ^
+jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java:91: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+      this.random.setSeed(seed.get());
+                         ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/ErdosRenyiGenerator.java:92: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
-        mRandom.setSeed(seed);
-                       ^
-  found   : @MaybeSettableSeed Random
-  required: @SettableSeed Random
-jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java:115: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
-        random.setSeed(seed);
-                      ^
-  found   : @MaybeSettableSeed Random
-  required: @SettableSeed Random
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-4 warnings
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+2 warnings

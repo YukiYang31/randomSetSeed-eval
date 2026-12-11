@@ -1,19 +1,19 @@
 #!/bin/bash
 # Describes one subject program, or runs the RandomSetSeed Checker on it.
 #
-#   ./run.sh count <subject>   describes the subject as released.  Writes
+#   ./run.sh count <subject>   describes the subject at its pinned commit.  Writes
 #                                results/<subject>/counts.tsv   Java files, code lines, setSeed
 #                                                               call sites and related counts
 #                                results/<subject>/sites.tsv    each site that was counted
 #   ./run.sh check <subject>   runs the checker.  Writes
-#                                results/<subject>/unannotated.log   on the subject as released
+#                                results/<subject>/unannotated.log   on the subject at its commit
 #                                results/<subject>/annotated.log     with the annotations and
 #                                                                    suppressions of
 #                                                                    annotations/<subject>.patch,
 #                                                                    if the subject has any
 #
-# Run setup.sh first.  The released source is read from the pinned commit in subjects/<subject>;
-# the annotated source is that source with the patch applied.
+# Run setup.sh first.  The source is read from the pinned commit in subjects/<subject>; the
+# annotated source is that source with the patch applied.
 #
 # The environment variable CF names a built Checker Framework (default: ../checker-framework).
 # Requires javac, git and scc.
@@ -39,14 +39,14 @@ fi
 mkdir -p "$out" "$EVAL/work"
 sources=$EVAL/work/$subject.sources
 common=(-encoding UTF-8 -nowarn -Xlint:none -Xmaxerrs 10000 -Xmaxwarns 10000)
-# Directories of the source path are in the clone, which setup.sh leaves as released.
+# Directories of the source path are in the clone, which setup.sh leaves at the pinned commit.
 if [ -n "$sourcepath" ]; then
   common+=(-sourcepath "$root/${sourcepath//:/:$root/}")
 fi
 
-# Copies the released source (the pinned commit, without annotations) to a new temporary
-# directory and prints that directory's name.
-release_tree() {
+# Copies the source of the pinned commit, without annotations, to a new temporary directory and
+# prints that directory's name.
+commit_tree() {
   local dir
   dir=$(mktemp -d)
   git -C "$root" archive HEAD "$src" | tar -x -C "$dir"
@@ -79,22 +79,22 @@ run_checker() {
 
 case $mode in
   count)
-    release=$(release_tree)
-    list_sources "$release/$src"
-    mkdir -p "$EVAL/work/counter" "$release/classes"
+    tree=$(commit_tree)
+    list_sources "$tree/$src"
+    mkdir -p "$EVAL/work/counter" "$tree/classes"
     javac -d "$EVAL/work/counter" "$EVAL/SetSeedSites.java" || exit 1
     # The counter runs after javac has attributed each class, which javac skips under -proc:only,
     # so this is a full compilation.  Its class files are not needed.
-    javac "${common[@]}" -d "$release/classes" -cp "$cp" -processorpath "$EVAL/work/counter" \
+    javac "${common[@]}" -d "$tree/classes" -cp "$cp" -processorpath "$EVAL/work/counter" \
       -processor SetSeedSites "@$sources" > "$EVAL/work/$subject.count.log" 2>&1
     grep -c ' error: ' "$EVAL/work/$subject.count.log" | sed 's/^/compile errors: /'
     # Sites in the source path are compiled too; only those in the source directory are kept.
     grep '^SEEDSITE' "$EVAL/work/$subject.count.log" | cut -f2- \
-      | awk -F'\t' -v dir="$release/$src/" 'index($2, dir) == 1' | sed "s#$release/##" \
+      | awk -F'\t' -v dir="$tree/$src/" 'index($2, dir) == 1' | sed "s#$tree/##" \
       | LC_ALL=C sort -u > "$out/sites.tsv"
     {
       # Code lines are non-blank, non-comment lines.
-      scc --no-cocomo --no-complexity -i java -f csv "$release/$src" \
+      scc --no-cocomo --no-complexity -i java -f csv "$tree/$src" \
         | awk -F, '$1 == "Java" { print "Java files\t" $8; print "code lines\t" $3 }'
       awk -F'\t' '{ n[$1]++ } END {
         printf "setSeed call sites\t%d\n", n["CALL"]
@@ -103,10 +103,10 @@ case $mode in
         printf "declarations of type Random\t%d\n", n["DECL"]
       }' "$out/sites.tsv"
     } | tee "$out/counts.tsv"
-    rm -rf "$release"
+    rm -rf "$tree"
     ;;
   check)
-    tree=$(release_tree)
+    tree=$(commit_tree)
     run_checker "$tree" "$out/unannotated.log"
     patch=$EVAL/annotations/$subject.patch
     if [ -f "$patch" ]; then

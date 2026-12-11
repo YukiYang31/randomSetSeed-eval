@@ -1,7 +1,7 @@
-diff --git a/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java b/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java
-index 0cb6b0c..26a91d5 100644
---- a/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java
-+++ b/src/main/java/org/apache/commons/math3/genetics/AbstractListChromosome.java
+diff --git a/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/genetics/AbstractListChromosome.java b/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/genetics/AbstractListChromosome.java
+index 5b86416..d4727f1 100644
+--- a/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/genetics/AbstractListChromosome.java
++++ b/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/genetics/AbstractListChromosome.java
 @@ -56,6 +56,7 @@ public abstract class AbstractListChromosome<T> extends Chromosome {
       * @param copyList if {@code true}, the representation will be copied, otherwise it will be referenced.
       * @since 3.3
@@ -10,48 +10,3 @@ index 0cb6b0c..26a91d5 100644
      public AbstractListChromosome(final List<T> representation, final boolean copyList) {
          checkValidity(representation);
          this.representation =
-diff --git a/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java b/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
-index 562cbdc..5c9490e 100644
---- a/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
-+++ b/src/main/java/org/apache/commons/math3/random/JDKRandomGenerator.java
-@@ -17,6 +17,7 @@
- package org.apache.commons.math3.random;
- 
- import java.util.Random;
-+import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
- 
- /**
-  * Extension of <code>java.util.Random</code> to implement
-@@ -24,7 +25,7 @@ import java.util.Random;
-  *
-  * @since 1.1
-  */
--public class JDKRandomGenerator extends Random implements RandomGenerator {
-+public @SettableSeed class JDKRandomGenerator extends Random implements RandomGenerator {
- 
-     /** Serializable version identifier. */
-     private static final long serialVersionUID = -7745277476784028798L;
-diff --git a/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java b/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java
-index d4fb58a..9ee929e 100644
---- a/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java
-+++ b/src/main/java/org/apache/commons/math3/random/RandomGeneratorFactory.java
-@@ -41,16 +41,19 @@ public class RandomGeneratorFactory {
-     public static RandomGenerator createRandomGenerator(final Random rng) {
-         return new RandomGenerator() {
-             /** {@inheritDoc} */
-+            @SuppressWarnings("randomsetseed:method.invocation") // true positive: rng is client-supplied through createRandomGenerator(Random)
-             public void setSeed(int seed) {
-                 rng.setSeed((long) seed);
-             }
- 
-             /** {@inheritDoc} */
-+            @SuppressWarnings("randomsetseed:method.invocation") // true positive: rng is client-supplied through createRandomGenerator(Random)
-             public void setSeed(int[] seed) {
-                 rng.setSeed(convertToLong(seed));
-             }
- 
-             /** {@inheritDoc} */
-+            @SuppressWarnings("randomsetseed:method.invocation") // true positive: rng is client-supplied through createRandomGenerator(Random)
-             public void setSeed(long seed) {
-                 rng.setSeed(seed);
-             }

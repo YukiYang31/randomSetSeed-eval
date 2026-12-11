@@ -1,4 +1,2 @@
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some input files use unchecked or unsafe operations.
+Note: commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/BaseOptimizer.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.

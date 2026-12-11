@@ -11,10 +11,10 @@ index 68d3d1a..dde9d0c 100644
        long seedValue = ast.arg1().toLongDefault();
        if (seedValue <= 0L) {
 diff --git a/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java b/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java
-index 3b93f3c..a6441f6 100644
+index 41fd67e..66da9d4 100644
 --- a/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java
 +++ b/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java
-@@ -1249,6 +1249,7 @@ public class EvalEngine implements Serializable {
+@@ -1241,6 +1241,7 @@ public class EvalEngine implements Serializable {
     */
    @SuppressFBWarnings(value = "DMI_RANDOM_USED_ONLY_ONCE",
        justification = "long-lived engine Random, reseeded to record its seed")
@@ -22,7 +22,7 @@ index 3b93f3c..a6441f6 100644
    public EvalEngine(String sessionID, int recursionLimit, int iterationLimit, PrintStream outStream,
        PrintStream errorStream, boolean relaxedSyntax) {
      fRandomSeed = fRandom.nextLong();
-@@ -2006,6 +2007,7 @@ public class EvalEngine implements Serializable {
+@@ -1998,6 +1999,7 @@ public class EvalEngine implements Serializable {
      return engine;
    }
  
@@ -30,7 +30,7 @@ index 3b93f3c..a6441f6 100644
    public synchronized EvalEngine copyInit() {
      EvalEngine engine = new EvalEngine();
      engine.fRandomSeed = fRandom.nextLong();
-@@ -7821,6 +7823,7 @@ public class EvalEngine implements Serializable {
+@@ -7813,6 +7815,7 @@ public class EvalEngine implements Serializable {
  
  
  

@@ -7,14 +7,16 @@
 #   3. writes its compile classpath to work/<name>.cp, running Maven with the subject's Maven
 #      arguments from subjects.txt.  With -am, each module of the reactor writes that file in
 #      turn, and the module of the source directory, which depends on the others, writes it last.
+#      Maven resolves a module of the reactor only once the build has reached its compile phase,
+#      so these subjects run the phases up to test-compile with both compilations skipped.
 #
-# Requires git and Maven.  Nothing is built: run.sh calls javac directly.
+# Requires git and Maven.  Nothing is compiled: run.sh calls javac directly.
 
 set -eu
 cd "$(dirname "$0")"
 mkdir -p subjects work
 
-grep -v '^#' subjects.txt | while IFS='|' read -r name repo tag commit pomdir _ mvnargs _; do
+grep -v '^#' subjects.txt | while IFS='|' read -r name repo branch commit pomdir _ mvnargs _; do
   if [ ! -d "subjects/$name" ]; then
     git init -q "subjects/$name"
     git -C "subjects/$name" remote add origin "https://github.com/$repo.git"
@@ -23,7 +25,7 @@ grep -v '^#' subjects.txt | while IFS='|' read -r name repo tag commit pomdir _ 
   fi
   actual=$(git -C "subjects/$name" rev-parse HEAD)
   if [ "$actual" != "$commit" ]; then
-    echo "subjects/$name is at commit $actual, expected $commit ($tag)" >&2
+    echo "subjects/$name is at commit $actual, expected $commit ($branch)" >&2
     exit 1
   fi
   if [ -n "$pomdir" ]; then

@@ -1,26 +1,29 @@
 # The subject programs, one per line:
 #
-#   name|GitHub repository|release tag|commit|pom directory|source directory|Maven arguments|source path
+#   name|GitHub repository|branch|commit|pom directory|source directory|Maven arguments|source path
 #
-# release tag       Empty for Symja, which has had no release since 2021: its commit is the head
-#                   of the default branch on 2026-12-10.
-# commit            The commit that is fetched and checked.  The tag only documents which release
-#                   it is: a tag can be moved or deleted, and a commit hash cannot change.
-# pom directory     Directory of the Maven module whose compile classpath is used.  Empty for
+# branch            The repository's default branch.
+# commit            The commit that is fetched and checked: the last commit of the default branch,
+#                   following first parents, whose commit date is on or before 2026-12-01 (UTC).
+# pom directory     Directory of the Maven project whose compile classpath is used.  Empty for
 #                   MOEA Framework, which has no pom and ships its dependencies in lib/.
 # source directory  The directory that is counted and type-checked: the main source of the
 #                   module that contains the library's setSeed calls.
-# Maven arguments   Added to the Maven command that resolves the classpath.  Netty generates
-#                   part of its source; Symja resolves its own modules from source (below).
+# Maven arguments   Added to the Maven command that resolves the classpath.  A subject whose
+#                   module depends on unreleased modules of the same repository resolves the
+#                   module in a reactor (-pl, -am; see setup.sh) and leaves those modules'
+#                   artifacts out of the classpath; their source is on the source path instead.
+#                   Netty's are stubs of JDK classes that JDK 25 has, and are left out entirely.
+#                   For Netty, the phases that run also generate part of its source.
 # source path       Directories, separated by ':', that are compiled with the source directory
-#                   but neither counted nor checked: Netty's generated source, and the source of
-#                   the Symja modules that matheclipse-core depends on.
-junit-quickcheck|pholser/junit-quickcheck|junit-quickcheck-1.0|a238b138561bd7e613d95f434da3286d74bc550c|core|core/src/main/java
-jung|jrtom/jung|jung-2.1.1|8fcad72ea3023132fb4ddf904d230bc7096ac637|jung-algorithms|jung-algorithms/src/main/java
-jsprit|graphhopper/jsprit|v2.0.0|cc979d6542db87b55877ff1cf37c50d649b2c064|jsprit-core|jsprit-core/src/main/java
-hipparchus|Hipparchus-Math/hipparchus|5.0|3d7453207292e93c81fe737abb3a47491fa5a773|hipparchus-core|hipparchus-core/src/main/java
-commons-math|apache/commons-math|MATH_3_6_1|16abfe5de688cc52fb0396e0609cb33044b15653|.|src/main/java
-moeaframework|MOEAFramework/MOEAFramework|v5.1|59158b88e774dc854937db4360959fb14a6b85b6||src
-cdk|cdk/cdk|cdk-2.14.1|4253aa225f474a2a5b26ad9ed3ecf73262355693|base/standard|base/standard/src/main/java
-symja|axkr/symja_android_library||2db86e7ace9aab502df24adcedafb2a74ea94e85|symja_android_library|symja_android_library/matheclipse-core/src/main/java|-pl matheclipse-core -am -DexcludeGroupIds=org.matheclipse|symja_android_library/matheclipse-external/src/main/java:symja_android_library/matheclipse-parser/src/main/java
-netty|netty/netty|netty-4.2.22.Final|047be555991da782e37ede6bfcbad5d61ceec294|common|common/src/main/java|generate-sources|common/target/generated-sources/collections/java
+#                   but neither counted nor checked: the source of those unreleased modules, and
+#                   Netty's generated source.
+junit-quickcheck|pholser/junit-quickcheck|master|de9f5d75314d0cf9b703f625ae24a4ac598f56a7|core|core/src/main/java
+jung|jrtom/jung|master|75fa234820e4f65f7c2167855c32783cdbbe9c71|.|jung-algorithms/src/main/java|-pl jung-algorithms -am -Dmaven.main.skip=true -Dmaven.test.skip=true test-compile -DexcludeGroupIds=net.sf.jung|jung-api/src/main/java
+jsprit|graphhopper/jsprit|master|da13281b178f0c3c128763a718d87674db53fd6a|jsprit-core|jsprit-core/src/main/java
+hipparchus|Hipparchus-Math/hipparchus|develop|5d9a97eed55d1b2d65d833a38d8c2adb8d9eddbf|hipparchus-core|hipparchus-core/src/main/java
+commons-math|apache/commons-math|master|a6b4a710d7a0b1967b288f8d0c975ef8abcc6a26|.|commons-math-legacy/src/main/java|-pl commons-math-legacy -am -Dmaven.main.skip=true -Dmaven.test.skip=true test-compile -DexcludeArtifactIds=commons-math4-core,commons-math4-legacy-core,commons-math4-legacy-exception|commons-math-core/src/main/java:commons-math-legacy-core/src/main/java:commons-math-legacy-exception/src/main/java
+moeaframework|MOEAFramework/MOEAFramework|master|152c6287435c7539c7cf84b8917f204c76dc8d8c||src
+cdk|cdk/cdk|main|12bb71f4c256d691627442484dccb406de3305f3|.|base/standard/src/main/java|-pl base/standard -am -Dmaven.main.skip=true -Dmaven.test.skip=true test-compile -DexcludeGroupIds=org.openscience.cdk|base/core/src/main/java:base/interfaces/src/main/java
+symja|axkr/symja_android_library|master|034c6ab38ccfcfce5a3e9aed77207e1dcc91c058|symja_android_library|symja_android_library/matheclipse-core/src/main/java|-pl matheclipse-core -am -Dmaven.main.skip=true -Dmaven.test.skip=true test-compile -DexcludeGroupIds=org.matheclipse|symja_android_library/matheclipse-external/src/main/java:symja_android_library/matheclipse-parser/src/main/java
+netty|netty/netty|4.2|c1cba1f5445f030adec9a4f89d8ce2aa4d5a021a|.|common/src/main/java|-pl common -am -Dmaven.main.skip=true -Dmaven.test.skip=true test-compile -DexcludeGroupIds=io.netty|common/target/generated-sources/collections/java

@@ -1,66 +1,19 @@
-diff --git a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/EppsteinPowerLawGenerator.java b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/EppsteinPowerLawGenerator.java
-index d02cdba..6b4232b 100644
---- a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/EppsteinPowerLawGenerator.java
-+++ b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/EppsteinPowerLawGenerator.java
-@@ -12,6 +12,7 @@ package edu.uci.ics.jung.algorithms.generators.random;
- import java.util.ArrayList;
- import java.util.List;
- import java.util.Random;
-+import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
+diff --git a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java
+index 05b244b..f36847d 100644
+--- a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java
++++ b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java
+@@ -77,12 +77,14 @@ public class KleinbergSmallWorld<N, E> {
+     }
  
- import com.google.common.base.Supplier;
+     /** Specifies the random seed. No default value specified. */
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: random is client-supplied through random(Random)
+     public Builder<N, E> randomSeed(long seed) {
+       this.random.setSeed(seed);
+       return this;
+     }
  
-@@ -28,7 +29,7 @@ public class EppsteinPowerLawGenerator<V,E> implements GraphGenerator<V,E> {
-     private int mNumEdges;
-     private int mNumIterations;
-     private double mMaxDegree;
--    private Random mRandom;
-+    private @SettableSeed Random mRandom;
-     private Supplier<Graph<V,E>> graphFactory;
-     private Supplier<V> vertexFactory;
-     private Supplier<E> edgeFactory;
-diff --git a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/ErdosRenyiGenerator.java b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/ErdosRenyiGenerator.java
-index 68f146f..e9982d2 100644
---- a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/ErdosRenyiGenerator.java
-+++ b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/ErdosRenyiGenerator.java
-@@ -12,6 +12,7 @@ package edu.uci.ics.jung.algorithms.generators.random;
- import java.util.ArrayList;
- import java.util.List;
- import java.util.Random;
-+import org.checkerframework.checker.randomsetseed.qual.SettableSeed;
- 
- import com.google.common.base.Supplier;
- 
-@@ -28,7 +29,7 @@ import edu.uci.ics.jung.graph.UndirectedGraph;
- public class ErdosRenyiGenerator<V,E> implements GraphGenerator<V,E> {
-     private int mNumVertices;
-     private double mEdgeConnectionProbability;
--    private Random mRandom;
-+    private @SettableSeed Random mRandom;
-     Supplier<UndirectedGraph<V,E>> graphFactory;
-     Supplier<V> vertexFactory;
-     Supplier<E> edgeFactory;
-diff --git a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java
-index 98b0d49..bb35e50 100644
---- a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java
-+++ b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorldGenerator.java
-@@ -110,6 +110,7 @@ public class KleinbergSmallWorldGenerator<V, E> extends Lattice2DGenerator<V, E>
-      * experiments.
-      * @param seed the random seed that this class's random number generator is to use
-      */
-+    @SuppressWarnings("randomsetseed:method.invocation") // true positive: random is client-supplied through setRandom(Random)
-     public void setRandomSeed(long seed) 
-     {
-         random.setSeed(seed);
-diff --git a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java
-index 719caef..bdd19d7 100644
---- a/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java
-+++ b/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/util/WeightedChoice.java
-@@ -160,6 +160,7 @@ public class WeightedChoice<T>
- 	/**
- 	 * @param seed the seed to be used by the internal random number generator
- 	 */
-+	@SuppressWarnings("randomsetseed:method.invocation") // true positive: random is client-supplied through a WeightedChoice constructor
- 	public void setRandomSeed(long seed)
- 	{
- 		this.random.setSeed(seed);
+     /** Specifies the random number generator to use. Defaults to {@code new Random()}. */
++    @SuppressWarnings("randomsetseed:method.invocation") // true positive: random is the client's argument
+     public Builder<N, E> random(Random random) {
+       this.random = Preconditions.checkNotNull(random);
+       if (!seed.isPresent()) {

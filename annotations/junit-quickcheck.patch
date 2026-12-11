@@ -1,16 +1,16 @@
 diff --git a/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java b/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java
-index 64cf426..4c083ea 100644
+index da7cb01..2cc9a03 100644
 --- a/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java
 +++ b/core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java
-@@ -60,6 +60,7 @@ public class SourceOfRandomness {
-      * @param delegate a JDK source of randomness, to which the new instance
+@@ -64,6 +64,7 @@ public class SourceOfRandomness {
       * will delegate
       */
+     @SuppressFBWarnings("EI_EXPOSE_REP2")
 +    @SuppressWarnings("randomsetseed:method.invocation") // true positive: delegate is the client's argument
      public SourceOfRandomness(Random delegate) {
          seed = delegate.nextLong();
          this.delegate = delegate;
-@@ -178,6 +179,7 @@ public class SourceOfRandomness {
+@@ -182,6 +183,7 @@ public class SourceOfRandomness {
       * @param seed value with which to seed this source of randomness
       * @see java.util.Random#setSeed(long)
       */

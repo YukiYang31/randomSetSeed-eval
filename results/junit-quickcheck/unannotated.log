@@ -1,9 +1,9 @@
-core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:66: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:70: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
         delegate.setSeed(seed);
                         ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:183: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+core/src/main/java/com/pholser/junit/quickcheck/random/SourceOfRandomness.java:187: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
         delegate.setSeed(seed);
                         ^
   found   : @MaybeSettableSeed Random

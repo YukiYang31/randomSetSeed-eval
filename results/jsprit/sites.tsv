@@ -1,20 +1,18 @@
-CALL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/ConcurrentInsertionNoiseMaker.java:56	r	java.util.Random	java.util.Random
 CALL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:37	random	java.util.Random	java.util.Random
 CALL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:45	random	java.util.Random	java.util.Random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/PrettyAlgorithmBuilder.java:70	parameter	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/PrettyAlgorithmBuilder.java:69	parameter	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/SearchStrategyManager.java:37	field	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/SearchStrategyManager.java:43	parameter	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/ConcurrentInsertionNoiseMaker.java:43	field	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/ConcurrentInsertionNoiseMaker.java:55	local	r
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/ConcurrentInsertionNoiseMaker.java:76	parameter	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/ConcurrentInsertionNoiseMaker.java:85	parameter	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/InsertionNoiseMaker.java:43	field	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/InsertionNoiseMaker.java:68	parameter	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:232	field	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:389	parameter	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:601	field	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:603	parameter	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:614	parameter	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:645	field	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:241	field	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:406	parameter	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:678	field	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:680	parameter	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:691	parameter	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/box/Jsprit.java:722	field	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/module/IndependentRuinAndRecreateModule.java:52	field	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/module/IndependentRuinAndRecreateModule.java:78	parameter	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/module/RuinAndRecreateModule.java:41	field	random
@@ -23,8 +21,8 @@ DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/Ab
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/AbstractInsertionStrategy.java:84	parameter	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/InsertionOperatorFactory.java:98	field	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/InsertionOperatorFactory.java:98	parameter	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/InsertionStrategyBuilder.java:112	parameter	random
-DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/InsertionStrategyBuilder.java:82	field	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/InsertionStrategyBuilder.java:130	parameter	random
+DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/recreate/InsertionStrategyBuilder.java:86	field	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/ruin/AbstractRuinStrategy.java:42	field	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/ruin/AbstractRuinStrategy.java:50	parameter	random
 DECL	jsprit-core/src/main/java/com/graphhopper/jsprit/core/algorithm/ruin/DBSCANClusterer.java:127	field	random
