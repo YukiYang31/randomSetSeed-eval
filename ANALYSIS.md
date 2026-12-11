@@ -1,9 +1,11 @@
 # RandomSetSeed Checker on nine libraries: analysis
 
-> **Snapshot of the run on each library's latest release.** This branch,
-> `latest-releases`, is not updated. The current results, on each library's
-> default branch as of 2026-12-01, are on the
-> [`main`](https://github.com/YukiYang31/randomSetSeed-eval/tree/main) branch.
+> **Snapshot of the run on each library's latest release.** The scripts are
+> the same as on the
+> [`main`](https://github.com/YukiYang31/randomSetSeed-eval/tree/main) branch;
+> only the checked commits and what follows from them differ. `main` has the
+> current results, on each library's default branch as of 2026-12-01; this
+> branch's are not updated.
 > The section "The subjects upstream" below checked the default branches as of
 > 2026-12-10, a few days after `main`'s cutoff; `main` checks every library at
 > the one cutoff, with annotations and classifications redone for that code.
@@ -65,7 +67,7 @@ pre-releases (jsprit `v2.1.0-beta.*`, commons-math `4.0-beta1`). Symja has
 had no release since 2021 (its last tag is `version_2021-02-20`), so it is
 checked at the head of its default branch on 2026-12-10. "Release date" is
 the date of the checked commit, not of the project's latest activity, which
-is the `last commit` column of `results/summary.tsv`.
+is the `last commit` column of `summary.csv`.
 
 | Subject | Repository | Tag | Commit | Release date | Checked directory | Files | Code lines |
 |---|---|---|---|---|---|---:|---:|
@@ -87,9 +89,10 @@ the unmodified release.
 
 Two subjects need source that is compiled but neither counted nor checked:
 Netty's primitive collections, which its build generates from templates
-(`setup.sh` runs Maven's `generate-sources`), and the Symja modules that
-`matheclipse-core` depends on (`matheclipse-external`, 131k lines, and
-`matheclipse-parser`, 9k lines), compiled from the pinned commit.
+(`setup.sh` runs Maven's phases up to `test-compile`, compilation skipped),
+and the Symja modules that `matheclipse-core` depends on
+(`matheclipse-external`, 131k lines, and `matheclipse-parser`, 9k lines),
+compiled from the pinned commit.
 
 Symja and Netty were added after the other seven, as candidates found earlier
 but not yet run. Symja is a maintained library with the bug pattern, while
@@ -341,7 +344,10 @@ unneeded; below `@NotNull` it causes `[type.anno.before.decl.anno]`.
   was built with its own build system. `run.sh` calls javac directly on the
   source directory; the classpath comes from one
   `mvn dependency:build-classpath` per subject (MOEA Framework ships its jars
-  in `lib/`).
+  in `lib/`). For Symja, whose own modules are unreleased, Maven resolves them
+  from the reactor, which it does only once the build has reached the compile
+  phase; `setup.sh` runs the phases up to `test-compile` with compilation
+  skipped.
 - **No compile problems.** All nine compiled with JDK 25 with no error, once
   Netty's generated source and Symja's sibling modules were on javac's source
   path.
@@ -457,9 +463,6 @@ that is no longer supported, and cannot be reported upstream.
 - **Old releases.** JUNG 2.1.1 and commons-math 3.6.1 are from 2016, and
   commons-math 3.6.1 is unsupported; see "The subjects upstream".
 - **Symja is not a release.** It is pinned to a commit of its default branch.
-  Resolving its classpath downloads the SNAPSHOT jars of its own modules,
-  which `run.sh` does not use but which may disappear from the snapshot
-  repository.
 - **Annotated sources were not built by the subjects' own builds.** That would
   need `checker-qual` as a dependency of each subject.
 - **One `setSeed` override that throws** (Netty's `ThreadLocalRandom`), and no
