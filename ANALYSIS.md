@@ -148,8 +148,7 @@ that resolves every call (it is not a text search). Per-site lists are in
 | Netty | 1 | 0 | 0 | 0 | 1 |
 | **Total** | **19** | **2** | **2** | **11** | **6** |
 
-Line numbers below are those of the unmodified commits, except in "The latest
-releases".
+Line numbers below are those of the unmodified commits.
 
 - **`setSeed` call sites with no warning (1 of 17):** CDK
   `FingerprinterTool.java:161`, which calls `setSeed` on a local variable
@@ -399,13 +398,19 @@ What needed thought:
 
 ## The latest releases
 
-The same procedure was first run on each subject's latest release; its
-scripts, patches, results and analysis are on the branch
-[`latest-releases`](https://github.com/YukiYang31/randomSetSeed-eval/tree/latest-releases)
-of this repository. Symja has had no release
-since 2021 (its last tag is `version_2021-02-20`) and was checked at commit
-`2db86e7`; Netty's release postdates December 1. Line numbers in this
-section are those of the release.
+The same procedure, run on each subject's latest release, is on the branch
+[`latest-releases`](https://github.com/YukiYang31/randomSetSeed-eval/tree/latest-releases).
+There the checker reported 25 warnings: 14 true positives, 5 false positives
+and 6 resolved by 5 annotations. By December 1, 5 of those true positives are
+gone: JUNG's 2 (`KleinbergSmallWorldGenerator` was removed, and
+`WeightedChoice` no longer reseeds the client's `Random`) and commons-math's
+3 (its adaptor `RandomGeneratorFactory` was removed). They remain in the released
+jars, JUNG 2.1.1 and commons-math 3.6.1, both from 2016. The December 1
+commits add JUNG's 2 true positives in `KleinbergSmallWorld.Builder` and MOEA
+Framework's false positive.
+
+Symja has had no release since 2021 and is listed at commit `2db86e7`.
+Line numbers in the table are those of the release.
 
 | Subject | Release | Release date | Warnings at the release | By December 1 |
 |---|---|---|---:|---|
@@ -418,45 +423,6 @@ section are those of the release.
 | CDK | [`cdk-2.14.1`](https://github.com/cdk/cdk/tree/cdk-2.14.1) | 2026-11-10 | 2 | Both remain; both files are unchanged. |
 | Symja | none; commit `2db86e7` | 2026-12-06 | 4 | The same four; those in `EvalEngine.java` are 8 lines earlier at the checked commit. |
 | Netty | [`netty-4.2.22.Final`](https://github.com/netty/netty/tree/netty-4.2.22.Final) | 2026-12-08 | 1 | The same false positive; the file is unchanged. |
-
-Together the releases had 25 warnings: 14 true positives, 5 false positives
-and 6 resolved by 5 annotations. Of the 14 true positives, 9 remain and 5
-are gone (JUNG 2, commons-math 3); all 5 false positives remain. The
-December 1 commits add 2 true positives (JUNG) and 1 false positive (MOEA
-Framework). Each of the 14 was made to throw: 12 with `setseed-repro/run.sh`
-against the released jars, and Symja's 2 against classes compiled from
-`2db86e7`.
-
-The 5 true positives that are gone remain in the released jars, which
-clients use, but they cannot be reported upstream:
-
-**JUNG.** 2.1.1 (2016) is the last release, though development continued.
-`KleinbergSmallWorldGenerator` is gone, and `WeightedChoice`,
-`EppsteinPowerLawGenerator` and `ErdosRenyiGenerator` replaced their
-`setSeed`/`setRandomSeed(long)` with `setRandom(Random)`, which stores the
-client's `Random` and never reseeds it. The release's true positives were
-`KleinbergSmallWorldGenerator.setRandomSeed` (`:115`) and
-`WeightedChoice.setRandomSeed` (`:165`). Its two annotations, on
-`EppsteinPowerLawGenerator.mRandom` and `ErdosRenyiGenerator.mRandom`, would
-now be false, since those fields take a client `Random`, but nothing calls
-`setSeed` on them. The new class `KleinbergSmallWorld.Builder` has the two
-new true positives.
-
-**commons-math.** 3.6.1 (2016) is the last final release; the only later one
-is `4.0-beta1` (2022). The project's README says that 3.6.1 "is quite old
-and not supported anymore. Bug reports should be filed against the current
-development version." The release's true positives were the three `setSeed`
-overloads of the adaptor `RandomGeneratorFactory.createRandomGenerator(Random)`
-(`:45`, `:50`, `:55`), and its annotation was on `class JDKRandomGenerator`.
-Random number generation moved to a separate component,
-[Commons RNG](https://github.com/apache/commons-rng). Its default branch
-(`71e259a`, 2026-12-07; latest release 1.7) calls `setSeed` on a
-`java.util.Random` in one place, `super.setSeed(0L)` in
-`JDKRandomBridge.setSeed`, whose superclass is `Random` itself.
-`JDKRandomWrapper` wraps a client-supplied `Random` like 3.6.1's
-`RandomGeneratorFactory` does, but its interface has no `setSeed`. The
-checker reports no warning on `commons-rng-client-api`, `-core` and `-simple`
-(117 files).
 
 ## Limitations of this run
 
