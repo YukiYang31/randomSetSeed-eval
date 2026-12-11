@@ -1,5 +1,13 @@
 # RandomSetSeed Checker on nine libraries: analysis
 
+> **Snapshot of the run on each library's latest release.** This branch,
+> `latest-releases`, is not updated. The current results, on each library's
+> default branch as of 2026-12-01, are on the
+> [`main`](https://github.com/YukiYang31/randomSetSeed-eval/tree/main) branch.
+> The section "The subjects upstream" below checked the default branches as of
+> 2026-12-10, a few days after `main`'s cutoff; `main` checks every library at
+> the one cutoff, with annotations and classifications redone for that code.
+
 `Random.setSeed` is an optional operation: it throws
 `UnsupportedOperationException` on the result of `ThreadLocalRandom.current()`
 and on most results of `Random.from(...)`. The RandomSetSeed Checker gives each

@@ -1,5 +1,10 @@
 # RandomSetSeed Checker: evaluation on nine libraries
 
+> **Snapshot of the run on each library's latest release.** This branch,
+> `latest-releases`, is not updated. The current results, on each library's
+> default branch as of 2026-12-01, are on the
+> [`main`](https://github.com/YukiYang31/randomSetSeed-eval/tree/main) branch.
+
 This repository runs the RandomSetSeed Checker on nine open-source Java
 libraries and records what it reports.
 
