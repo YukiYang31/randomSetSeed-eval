@@ -62,6 +62,10 @@ list_sources() {
 # passed to javac.
 #   -Awarns     report checker errors as warnings, so that one run reports everything
 #   -proc:only  type-check but write no class files
+#   -AatfCacheSize=1000000
+#               keep the types the checker computes for each declaration for the whole run.  With
+#               the default (300 entries), Symja, whose code statically imports thousands of
+#               fields of a few large classes, takes a quarter longer; the warnings are the same.
 run_checker() {
   local tree=$1 log=$2 start
   shift 2
@@ -69,7 +73,8 @@ run_checker() {
   start=$(date +%s)
   "$CF/checker/bin/javac" "${common[@]}" -proc:only \
     -cp "$cp:$CF/checker/dist/checker-qual.jar" \
-    -processor org.checkerframework.checker.randomsetseed.RandomSetSeedChecker -Awarns "$@" \
+    -processor org.checkerframework.checker.randomsetseed.RandomSetSeedChecker -Awarns \
+    -AatfCacheSize=1000000 "$@" \
     "@$sources" 2>&1 | sed "s#$tree/##" > "$log"
   echo "$(basename "$log"): $(($(date +%s) - start)) s," \
     "$(grep -c ' error: ' "$log") compile errors," \
