@@ -1,6 +1,6 @@
 #!/bin/bash
-# Reproduces everything in results/: fetches the subject programs, counts and checks each one,
-# and writes results/summary.tsv, one row per subject.
+# Reproduces everything in results/ and summary.csv: fetches the subject programs, counts and
+# checks each one, and writes summary.csv, one row per subject.
 #
 # See README.md for what must be installed.
 
@@ -61,17 +61,27 @@ done > work/github.tsv
     fi
     printf '\t%s\t%s\t%s\n' "$annotations" "$tp" "$fp"
   done
-} | awk -F'\t' -v OFS='\t' -v first=5 '
+} | awk -F'\t' -v OFS=',' -v first=5 '
   # Columns before column first are not counts and get no total.
-  { print }
   NR > 1 { for (i = first; i <= NF; i++) total[i] += $i }
+  # Writes CSV: a field that contains a comma or a double quote is quoted, its quotes doubled.
+  {
+    for (i = 1; i <= NF; i++) {
+      if ($i ~ /[",]/) {
+        gsub(/"/, "\"\"", $i)
+        $i = "\"" $i "\""
+      }
+    }
+    $1 = $1
+    print
+  }
   END {
     printf "total"
-    for (i = 2; i < first; i++) printf "\t"
-    for (i = first; i <= NF; i++) printf "\t%d", total[i]
+    for (i = 2; i < first; i++) printf ","
+    for (i = first; i <= NF; i++) printf ",%d", total[i]
     printf "\n"
   }
-' > results/summary.tsv
+' > summary.csv
 
-echo "== results/summary.tsv"
-cat results/summary.tsv
+echo "== summary.csv"
+cat summary.csv

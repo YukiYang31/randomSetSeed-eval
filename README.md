@@ -36,10 +36,11 @@ variable `CF` to use another location.
 ```
 
 This fetches the nine libraries at fixed commits, counts and type-checks each
-one, and rewrites every file in `results/`. If the run reproduces, `git status`
-shows no change afterwards, except in the `GitHub stars` and `last commit`
-columns of `results/summary.tsv`: these are read from GitHub at run time, the
-last commit being the latest on each library's default branch.
+one, and rewrites `summary.csv` and every file in `results/`. If the run
+reproduces, `git status` shows no change afterwards, except in the
+`GitHub stars` and `last commit` columns of `summary.csv`: these are read from
+GitHub at run time, the last commit being the latest on each library's
+default branch.
 
 A run takes about 16 minutes, 13 of them for Symja (630k lines; about 6.5
 minutes per checker run). The other eight take under a minute each.
@@ -72,17 +73,17 @@ These decide nothing. They can be read and rerun.
 | `subjects.txt` | The nine libraries: repository, default branch, commit (the branch's last commit on or before 2026-12-01), the directory that is checked, and how to resolve its classpath |
 | `setup.sh` | Fetches each library at its commit and resolves its classpath. Where the checked module depends on unreleased modules of the same repository (JUNG, commons-math, CDK, Symja, Netty), those modules are left off the classpath; `run.sh` compiles them from source, except Netty's, which stub JDK classes that JDK 25 has. |
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
-| `run-all.sh` | Runs the two scripts above on every library and writes `results/summary.tsv` |
+| `run-all.sh` | Runs the two scripts above on every library and writes `summary.csv` |
 | `SetSeedSites.java` | The javac plugin that `run.sh count` uses to find `setSeed` call sites |
 
 ### 2. Results: output of the scripts
 
-Nothing in `results/` was written or edited by hand or by the AI assistant.
-`./run-all.sh` regenerates all of it.
+Nothing in `summary.csv` or `results/` was written or edited by hand or by the
+AI assistant. `./run-all.sh` regenerates all of it.
 
 | Path | Contents |
 |---|---|
-| `results/summary.tsv` | One row per library, and a total: every number below |
+| `summary.csv` | One row per library, and a total: every number below |
 | `results/<subject>/counts.tsv` | Java files, code lines, `setSeed` call sites, `Random` subclasses, calls that create an unseedable `Random`, declarations of type `Random` |
 | `results/<subject>/sites.tsv` | Each site behind those counts, with file and line |
 | `results/<subject>/unannotated.log` | Checker output on the library at its commit |
@@ -98,7 +99,7 @@ These are claims, not measurements.
 | Path | Contents | How to check it |
 |---|---|---|
 | `annotations/<subject>.patch` | Diffs against the checked commit with the 2 `@SettableSeed` annotations (in two libraries) and one `@SuppressWarnings` for each warning that remains, commented `true positive` or `false positive`. No script generates or changes them; `run.sh` applies them as they are, and `run-all.sh` counts the annotations and the two kinds of comment. | Read the diffs. `ANALYSIS.md` gives the reason for each annotation and each classification. |
-| `ANALYSIS.md` | The procedure, the classification of each remaining warning as a true or false positive, and the effort | Its counts are those of `results/summary.tsv`. Its reasons can be read against the library source in `subjects/`. |
+| `ANALYSIS.md` | The procedure, the classification of each remaining warning as a true or false positive, and the effort | Its counts are those of `summary.csv`. Its reasons can be read against the library source in `subjects/`. |
 
 ### Not kept
 
