@@ -165,8 +165,6 @@ Line numbers below are those of the unmodified release.
   compilation of Symja without the checker took 26 s (measured once), so on
   Symja the checker costs about 15 times as much as javac. javac alone was not
   measured on the others.
-- One test, `checker/tests/randomsetseed/Generics.java`, was added because of
-  this run.
 
 ### Annotations (5)
 
