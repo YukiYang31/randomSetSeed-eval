@@ -6,7 +6,7 @@ index 5b86416..d4727f1 100644
       * @param copyList if {@code true}, the representation will be copied, otherwise it will be referenced.
       * @since 3.3
       */
-+    @SuppressWarnings("randomsetseed:argument") // false positive: the framework mistypes the conditional expression; no Random is involved
++    @SuppressWarnings("randomsetseed:argument") // false positive of the Checker Framework: the framework mistypes the conditional expression; no Random is involved
      public AbstractListChromosome(final List<T> representation, final boolean copyList) {
          checkValidity(representation);
          this.representation =

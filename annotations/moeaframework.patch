@@ -18,7 +18,7 @@ index 7f3f984..e4a7d9d 100644
  			return sb.toString();
  		}
  		
-+		@SuppressWarnings("randomsetseed:type.arguments.not.inferred") // false positive: the framework cannot infer the diamond's type arguments; no Random is involved
++		@SuppressWarnings("randomsetseed:type.arguments.not.inferred") // false positive of the Checker Framework: the framework cannot infer the diamond's type arguments; no Random is involved
  		public static MatchedParameter<?, ?>[] tryMatchParameters(Executable executable, Object... args) {
  			Parameter[] parameters = executable.getParameters();
  			MatchedParameter<?, ?>[] matchedParameters = new MatchedParameter<?, ?>[parameters.length];

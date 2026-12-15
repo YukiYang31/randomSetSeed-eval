@@ -18,7 +18,7 @@ index 41fd67e..66da9d4 100644
     */
    @SuppressFBWarnings(value = "DMI_RANDOM_USED_ONLY_ONCE",
        justification = "long-lived engine Random, reseeded to record its seed")
-+  @SuppressWarnings("randomsetseed:method.invocation") // false positive: fRandom still holds the new Random() of its initializer
++  @SuppressWarnings("randomsetseed:method.invocation") // false positive of the RandomSetSeed Checker: fRandom still holds the new Random() of its initializer
    public EvalEngine(String sessionID, int recursionLimit, int iterationLimit, PrintStream outStream,
        PrintStream errorStream, boolean relaxedSyntax) {
      fRandomSeed = fRandom.nextLong();
@@ -26,7 +26,7 @@ index 41fd67e..66da9d4 100644
      return engine;
    }
  
-+  @SuppressWarnings("randomsetseed:method.invocation") // false positive: engine is new, so its fRandom holds the new Random() of its initializer
++  @SuppressWarnings("randomsetseed:method.invocation") // false positive of the RandomSetSeed Checker: engine is new, so its fRandom holds the new Random() of its initializer
    public synchronized EvalEngine copyInit() {
      EvalEngine engine = new EvalEngine();
      engine.fRandomSeed = fRandom.nextLong();
