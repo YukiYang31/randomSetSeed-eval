@@ -454,6 +454,13 @@ that is no longer supported, and cannot be reported upstream.
 - **One artifact per repository.** Other modules (for example junit-quickcheck
   `generators`, `hipparchus-stat`, the other JUNG, CDK and Netty modules, and
   the Symja modules on the source path) and all tests were not checked.
+- **Two files partly unchecked.** The checker crashed in Netty
+  `CleanerJava24Linker.java` and Symja `sympy/core/strategies/Core.java`,
+  leaving 218 lines (0.02%) unchecked. The crashes are Checker Framework bugs,
+  which the Nullness Checker hits too:
+  [#8886](https://github.com/typetools/checker-framework/issues/8886) and
+  [#8887](https://github.com/typetools/checker-framework/issues/8887). Neither
+  file uses `Random`.
 - **Old releases.** JUNG 2.1.1 and commons-math 3.6.1 are from 2016, and
   commons-math 3.6.1 is unsupported; see "The subjects upstream".
 - **Symja is not a release.** It is pinned to a commit of its default branch.
