@@ -1,9 +1,9 @@
-jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java:81: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java:81: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
       this.random.setSeed(seed);
                          ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java:91: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java:91: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
       this.random.setSeed(seed.get());
                          ^
   found   : @MaybeSettableSeed Random

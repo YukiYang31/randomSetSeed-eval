@@ -1,4 +1,4 @@
-commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/genetics/AbstractListChromosome.java:62: warning: [argument] incompatible argument for parameter list of Collections.unmodifiableList.
+commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/genetics/AbstractListChromosome.java:62: warning: [randomsetseed:argument] incompatible argument for parameter list of Collections.unmodifiableList.
                 Collections.unmodifiableList(copyList ? new ArrayList<>(representation) : representation);
                                                       ^
   found   : @MaybeSettableSeed List<capture#01[ extends T[ extends @MaybeSettableSeed Object super @MaybeSettableSeed Void] super @SettableSeed Void]>

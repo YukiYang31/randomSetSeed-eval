@@ -156,7 +156,7 @@ error: DefaultTypeHierarchy: unexpected combination:  type1: [LONG class org.che
 common/src/main/java/io/netty/util/internal/CleanerJava9.java:48: warning: Unsafe is internal proprietary API and may be removed in a future release
                         Class<? extends Unsafe> unsafeClass = PlatformDependent0.UNSAFE.getClass();
                                         ^
-common/src/main/java/io/netty/util/internal/WeakIdentityHashMap.java:365: warning: [type.anno.before.modifier] write type annotation @NotNull immediately before type, after modifiers [private, final]
+common/src/main/java/io/netty/util/internal/WeakIdentityHashMap.java:365: warning: [randomsetseed:type.anno.before.modifier] write type annotation @NotNull immediately before type, after modifiers [private, final]
         private final EntrySet<K, V> entries;
                                      ^
 Note: Some input files use or override a deprecated API.

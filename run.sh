@@ -66,6 +66,11 @@ list_sources() {
 #               keep the types the checker computes for each declaration for the whole run.  With
 #               the default (300 entries), Symja, whose code statically imports thousands of
 #               fields of a few large classes, takes a quarter longer; the warnings are the same.
+#   -ArequirePrefixInWarningSuppressions
+#               a @SuppressWarnings suppresses checker warnings only if it names the checker, as
+#               in "randomsetseed:method.invocation"
+#   -AwarnRedundantAnnotations
+#               warn at an annotation that is the same as the default at its location
 run_checker() {
   local tree=$1 log=$2 start
   shift 2
@@ -74,7 +79,7 @@ run_checker() {
   "$CF/checker/bin/javac" "${common[@]}" -proc:only \
     -cp "$cp:$CF/checker/dist/checker-qual.jar" \
     -processor org.checkerframework.checker.randomsetseed.RandomSetSeedChecker -Awarns \
-    -AatfCacheSize=1000000 "$@" \
+    -AatfCacheSize=1000000 -ArequirePrefixInWarningSuppressions -AwarnRedundantAnnotations "$@" \
     "@$sources" 2>&1 | sed "s#$tree/##" > "$log"
   echo "$(basename "$log"): $(($(date +%s) - start)) s," \
     "$(grep -c ' error: ' "$log") compile errors," \

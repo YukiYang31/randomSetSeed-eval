@@ -99,12 +99,12 @@ error: AsSuperVisitor: type is not an erased subtype of supertype.
   	at jdk.compiler/com.sun.tools.javac.main.Main.compile(Main.java:178)
   	at jdk.compiler/com.sun.tools.javac.Main.compile(Main.java:66)
   	at jdk.compiler/com.sun.tools.javac.Main.main(Main.java:52)
-jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:37: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:37: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
         random.setSeed(seed);
                       ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:45: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java:45: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
         random.setSeed(DEFAULT_SEED);
                       ^
   found   : @MaybeSettableSeed Random

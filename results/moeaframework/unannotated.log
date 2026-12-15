@@ -1,9 +1,9 @@
-src/org/moeaframework/core/PRNG.java:66: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+src/org/moeaframework/core/PRNG.java:66: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
 		random.setSeed(seed);
 		              ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-src/org/moeaframework/util/ReflectionUtils.java:361: warning: [type.arguments.not.inferred] Could not infer type arguments for MatchedParameter constructor
+src/org/moeaframework/util/ReflectionUtils.java:361: warning: [randomsetseed:type.arguments.not.inferred] Could not infer type arguments for MatchedParameter constructor
 					matchedParameters[i] = new MatchedParameter<>(array, array, distance);
 					                       ^
   unsatisfiable constraint: @MaybeSettableSeed Object <: capture#07 extends @MaybeSettableSeed Object

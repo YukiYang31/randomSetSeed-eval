@@ -52,7 +52,7 @@ for subject in "$@"; do
 
   sites=$(sed -n 's/^ *=> reproduced the warning at //p' <<< "$out" | LC_ALL=C sort -u)
   for site in $sites; do
-    if ! grep -q "/$site: warning: \[method.invocation\]" "$EVAL/results/$subject/unannotated.log"
+    if ! grep -q "/$site: warning: \[randomsetseed:method.invocation\]" "$EVAL/results/$subject/unannotated.log"
     then
       echo "    $site is not a warning in results/$subject/unannotated.log"
       status=1
