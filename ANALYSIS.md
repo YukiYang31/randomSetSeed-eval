@@ -422,6 +422,15 @@ Line numbers in the table are those of the release.
 - **One artifact per repository.** Other modules (for example junit-quickcheck
   `generators`, `hipparchus-stat`, the other JUNG, CDK and Netty modules, and
   the modules on the source path) and all tests were not checked.
+- **Three files partly unchecked.** The checker crashed in jsprit
+  `HardActivityLevelConstraintManager.java`, Netty `CleanerJava24Linker.java`
+  and Symja `sympy/core/strategies/Core.java`, leaving 265 lines (0.03%)
+  unchecked. The crashes are Checker Framework bugs, which the Nullness Checker
+  hits too:
+  [#8888](https://github.com/typetools/checker-framework/issues/8888),
+  [#8886](https://github.com/typetools/checker-framework/issues/8886) and
+  [#8887](https://github.com/typetools/checker-framework/issues/8887). None of
+  the three files uses `Random`.
 - **Unreleased code.** The checked commits are development code. Clients of
   the releases have the releases' defects, including 5 true positives that
   these commits no longer contain; see "The latest releases".
