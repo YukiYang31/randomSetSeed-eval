@@ -81,9 +81,14 @@ run_checker() {
     -processor org.checkerframework.checker.randomsetseed.RandomSetSeedChecker -Awarns \
     -AatfCacheSize=1000000 -ArequirePrefixInWarningSuppressions -AwarnRedundantAnnotations "$@" \
     "@$sources" 2>&1 | sed "s#$tree/##" > "$log"
+  # A checker crash is reported as an error without a file name, followed by the file the checker
+  # was checking and the line it last visited.  The checker does not finish checking that file.
   echo "$(basename "$log"): $(($(date +%s) - start)) s," \
     "$(grep -c ' error: ' "$log") compile errors," \
+    "$(grep -c 'The Checker Framework crashed' "$log") checker crashes," \
     "$(grep -cE 'warning: \[' "$log") checker warnings"
+  awk '/^  Compilation unit: / { file = $3 }
+       /^  Last visited tree at line / { print file ":" $6 ": checker crashed" }' "$log"
   grep -E 'warning: \[' "$log"
 }
 
