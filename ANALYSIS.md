@@ -262,6 +262,27 @@ reports the constructor's `this.delegate = delegate;` (line 65, `assignment`)
 in its place, because the constructor's parameter is client-supplied. The
 annotation trades one warning for another, so it was not added.
 
+**Symja `EvalEngine.java:1255` and `:2012`.**
+
+```java
+private transient Random fRandom = new Random();      // line 1091
+...
+public EvalEngine(String sessionID, ...) {            // the constructor
+  fRandomSeed = fRandom.nextLong();
+  fRandom.setSeed(fRandomSeed);                       // line 1255
+...
+public synchronized EvalEngine copyInit() {
+  EvalEngine engine = new EvalEngine();
+  engine.fRandomSeed = fRandom.nextLong();
+  engine.fRandom.setSeed(engine.fRandomSeed);         // line 2012
+```
+
+Neither call can throw: in the constructor, and on an engine just created,
+`fRandom` still holds its initializer's `new Random()`. The checker does not
+know this, because `setRandom(Random)` can store any `Random` in the field, so
+its type is `@MaybeSettableSeed`. As in junit-quickcheck, `@SettableSeed` on
+the field would be false.
+
 **commons-math `AbstractListChromosome.java:62`.**
 
 ```java
@@ -290,27 +311,6 @@ public class Ternary<T> {
 
 The RandomSetSeed Checker still reports the warning when built on upstream
 master `19daad0f2b`; the other three checkers were not rerun there.
-
-**Symja `EvalEngine.java:1255` and `:2012`.**
-
-```java
-private transient Random fRandom = new Random();      // line 1091
-...
-public EvalEngine(String sessionID, ...) {            // the constructor
-  fRandomSeed = fRandom.nextLong();
-  fRandom.setSeed(fRandomSeed);                       // line 1255
-...
-public synchronized EvalEngine copyInit() {
-  EvalEngine engine = new EvalEngine();
-  engine.fRandomSeed = fRandom.nextLong();
-  engine.fRandom.setSeed(engine.fRandomSeed);         // line 2012
-```
-
-Neither call can throw: in the constructor, and on an engine just created,
-`fRandom` still holds its initializer's `new Random()`. The checker does not
-know this, because `setRandom(Random)` can store any `Random` in the field, so
-its type is `@MaybeSettableSeed`. As in junit-quickcheck, `@SettableSeed` on
-the field would be false.
 
 **Netty `WeakIdentityHashMap.java:365`.**
 
