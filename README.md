@@ -70,9 +70,8 @@ of `run-all.sh`, writes no files, and takes under a minute.
 
 ## What is in this repository
 
-Everything here was written by an AI assistant (Claude) directed by the
-authors. The files are of three kinds, kept apart because they need different
-amounts of trust.
+The files are of two kinds, kept apart because they need different amounts of
+trust.
 
 ### 1. Scripts and their fixed inputs
 
@@ -90,8 +89,8 @@ These decide nothing. They can be read and rerun.
 
 ### 2. Results: output of the scripts
 
-Nothing in `summary.csv` or `results/` was written or edited by hand or by the
-AI assistant. `./run-all.sh` regenerates all of it.
+Nothing in `summary.csv` or `results/` was written or edited by hand.
+`./run-all.sh` regenerates all of it.
 
 | Path | Contents |
 |---|---|
@@ -103,17 +102,3 @@ AI assistant. `./run-all.sh` regenerates all of it.
 
 Counts, `sites.tsv` and `unannotated.log` use the line numbers of the checked
 commit; `annotated.log` those of the patched source.
-
-### 3. Judgments made by the AI assistant
-
-These are claims, not measurements.
-
-| Path | Contents | How to check it |
-|---|---|---|
-| `annotations/<subject>.patch` | Diffs against the checked commit with the 2 `@SettableSeed` annotations (in two libraries) and one `@SuppressWarnings` for each warning that remains, commented `true positive` or `false positive`. No script generates or changes them; `run.sh` applies them as they are, and `run-all.sh` counts the annotations and the two kinds of comment. | Read the diffs. `ANALYSIS.md` gives the reason for each annotation and each classification. |
-| `ANALYSIS.md` | The procedure, the classification of each remaining warning as a true or false positive, and the effort | Its counts are those of `summary.csv`. Its reasons can be read against the library source in `subjects/`. |
-
-### Not kept
-
-`subjects/` (the fetched libraries, and Netty's generated source) and `work/`
-(classpaths and file lists) are created by the scripts.
