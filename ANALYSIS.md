@@ -256,6 +256,27 @@ reports the constructor's `this.delegate = delegate;` (line 69, `assignment`)
 in its place, because the constructor's parameter is client-supplied. The
 annotation trades one warning for another, so it was not added.
 
+**Symja `EvalEngine.java:1247` and `:2004`.**
+
+```java
+private transient Random fRandom = new Random();      // line 1083
+...
+public EvalEngine(String sessionID, ...) {            // the constructor
+  fRandomSeed = fRandom.nextLong();
+  fRandom.setSeed(fRandomSeed);                       // line 1247
+...
+public synchronized EvalEngine copyInit() {
+  EvalEngine engine = new EvalEngine();
+  engine.fRandomSeed = fRandom.nextLong();
+  engine.fRandom.setSeed(engine.fRandomSeed);         // line 2004
+```
+
+Neither call can throw: in the constructor, and on an engine just created,
+`fRandom` still holds its initializer's `new Random()`. The checker does not
+know this, because `setRandom(Random)` can store any `Random` in the field, so
+its type is `@MaybeSettableSeed`. As in junit-quickcheck, `@SettableSeed` on
+the field would be false.
+
 **commons-math `AbstractListChromosome.java:62`.**
 
 ```java
@@ -305,27 +326,6 @@ class M<T, R> {
   }
 }
 ```
-
-**Symja `EvalEngine.java:1247` and `:2004`.**
-
-```java
-private transient Random fRandom = new Random();      // line 1083
-...
-public EvalEngine(String sessionID, ...) {            // the constructor
-  fRandomSeed = fRandom.nextLong();
-  fRandom.setSeed(fRandomSeed);                       // line 1247
-...
-public synchronized EvalEngine copyInit() {
-  EvalEngine engine = new EvalEngine();
-  engine.fRandomSeed = fRandom.nextLong();
-  engine.fRandom.setSeed(engine.fRandomSeed);         // line 2004
-```
-
-Neither call can throw: in the constructor, and on an engine just created,
-`fRandom` still holds its initializer's `new Random()`. The checker does not
-know this, because `setRandom(Random)` can store any `Random` in the field, so
-its type is `@MaybeSettableSeed`. As in junit-quickcheck, `@SettableSeed` on
-the field would be false.
 
 **Netty `WeakIdentityHashMap.java:365`.**
 
