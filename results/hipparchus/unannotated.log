@@ -1,14 +1,14 @@
-hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:76: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:76: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
         delegate.setSeed(seed);
                         ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:82: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:82: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
         delegate.setSeed(seed);
                         ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:88: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java:88: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
         delegate.setSeed(convertToLong(seed));
                         ^
   found   : @MaybeSettableSeed Random

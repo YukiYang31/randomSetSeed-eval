@@ -1,9 +1,9 @@
-base/standard/src/main/java/org/openscience/cdk/fingerprint/Fingerprinter.java:355: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+base/standard/src/main/java/org/openscience/cdk/fingerprint/Fingerprinter.java:355: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
             rand.setSeed(x);
                         ^
   found   : @MaybeSettableSeed Random
   required: @SettableSeed Random
-base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:64: warning: [method.invocation] call to setSeed(long) not allowed on the given receiver.
+base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java:64: warning: [randomsetseed:method.invocation] call to setSeed(long) not allowed on the given receiver.
         random.setSeed(randomSeed);
                       ^
   found   : @MaybeSettableSeed Random
