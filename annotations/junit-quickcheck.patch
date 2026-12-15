@@ -14,7 +14,7 @@ index 64cf426..4c083ea 100644
       * @param seed value with which to seed this source of randomness
       * @see java.util.Random#setSeed(long)
       */
-+    @SuppressWarnings("randomsetseed:method.invocation") // false positive: the constructor already called setSeed on the final field delegate
++    @SuppressWarnings("randomsetseed:method.invocation") // false positive of the RandomSetSeed Checker: the constructor already called setSeed on the final field delegate
      public void setSeed(long seed) {
          this.seed = seed;
          delegate.setSeed(seed);
