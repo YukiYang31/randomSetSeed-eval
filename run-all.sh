@@ -39,7 +39,8 @@ done > work/github.tsv
   printf 'subject\trepository\tGitHub stars\tlast commit'
   printf '\tJava files\tcode lines\tsetSeed call sites\tRandom subclasses'
   printf '\tcalls of ThreadLocalRandom.current() or Random.from\tdeclarations of type Random'
-  printf '\twarnings without annotations\t@SettableSeed annotations\ttrue positives\tfalse positives\n'
+  printf '\twarnings without annotations\t@SettableSeed annotations\ttrue positives'
+  printf '\tfalse positives of the RandomSetSeed Checker\tfalse positives of the Checker Framework\n'
   for subject in $subjects; do
     dir=results/$subject
     repo=$(grep "^$subject|" subjects.txt | cut -d'|' -f2)
@@ -50,16 +51,19 @@ done > work/github.tsv
     if [ -f "$patch" ]; then
       # Added lines that are not import statements: one @SettableSeed per annotation.
       annotations=$(grep '^+' "$patch" | grep -vE '^\+\+\+|^\+import ' | grep -o '@SettableSeed' | wc -l)
-      # One @SuppressWarnings per warning, whose comment says whether it is a true positive.
+      # One @SuppressWarnings per warning, whose comment says whether it is a true positive, and
+      # whether a false positive is one of the RandomSetSeed Checker or of the Checker Framework.
       tp=$(grep -c '^+.*@SuppressWarnings(.*// true positive' "$patch" || true)
-      fp=$(grep -c '^+.*@SuppressWarnings(.*// false positive' "$patch" || true)
+      fp_checker=$(grep -c '^+.*@SuppressWarnings(.*// false positive of the RandomSetSeed Checker' "$patch" || true)
+      fp_framework=$(grep -c '^+.*@SuppressWarnings(.*// false positive of the Checker Framework' "$patch" || true)
     else
       # No patch: nothing was annotated or classified.
       annotations=0
       tp=0
-      fp=0
+      fp_checker=0
+      fp_framework=0
     fi
-    printf '\t%s\t%s\t%s\n' "$annotations" "$tp" "$fp"
+    printf '\t%s\t%s\t%s\t%s\n' "$annotations" "$tp" "$fp_checker" "$fp_framework"
   done
 } | awk -F'\t' -v OFS=',' -v first=5 '
   # Columns before column first are not counts and get no total.

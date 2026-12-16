@@ -26,9 +26,11 @@ at commit `1fb25944b1`, with the annotated JDK of
    pass `ThreadLocalRandom.current()`, which is not seedable, so the annotation
    would be false. The warning stays.
 4. Classify each warning that stays as a true positive (the call can throw
-   `UnsupportedOperationException`) or a false positive, and suppress it with
-   one `@SuppressWarnings` on the enclosing method, constructor or class, commented
-   `// true positive: ...` or `// false positive: ...`
+   `UnsupportedOperationException`) or a false positive, either of the
+   RandomSetSeed Checker or of the Checker Framework, and suppress it with one
+   `@SuppressWarnings` on the enclosing method, constructor or class, commented
+   `// true positive: ...`, `// false positive of the RandomSetSeed Checker: ...`
+   or `// false positive of the Checker Framework: ...`
    (in `annotations/<subject>.patch`, with the annotations).
 5. Run the checker on the annotated library with `-AwarnUnneededSuppressions`.
    It reports no warning, so each suppression matches a warning.
