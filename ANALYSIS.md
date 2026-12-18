@@ -1,4 +1,4 @@
-# RandomSetSeed Checker on nine libraries: analysis
+# RandomSetSeed Checker on eight libraries: analysis
 
 `Random.setSeed` is an optional operation: it throws
 `UnsupportedOperationException` on the result of `ThreadLocalRandom.current()`
@@ -37,16 +37,16 @@ at commit `1fb25944b1`, with the annotated JDK of
 
 ## Summary
 
-- 9 libraries, 863,946 lines of Java code checked (4,695 files), each at the
-  last commit of its default branch on or before 2026-12-01, containing 17
+- 8 libraries, 859,661 lines of Java code checked (4,622 files), each at the
+  last commit of its default branch on or before 2026-12-01, containing 15
   `Random.setSeed` call sites.
-- 19 warnings on the unannotated code.
+- 17 warnings on the unannotated code.
 - 2 warnings resolved by 2 `@SettableSeed` annotations in 2 files.
-- 11 true-positive warnings, all `setSeed` calls on a `Random` that a client
+- 10 true-positive warnings, all `setSeed` calls on a `Random` that a client
   supplies through a public constructor or method. `reproduce/run.sh` makes
   each one throw `UnsupportedOperationException`.
-- 6 false positives.
-- The latest releases had 25 warnings and 14 true positives; 5 of those are
+- 5 false positives.
+- The latest releases had 23 warnings and 13 true positives; 5 of those are
   gone by December 1, and 2 new ones appeared (see "The latest releases").
 
 ## Subject programs
@@ -62,7 +62,6 @@ checked. For commons-math this is `commons-math-legacy`, the successor of
 
 | Subject | Repository | Branch | Commit | Commit date | Checked directory | Files | Code lines |
 |---|---|---|---|---|---|---:|---:|
-| junit-quickcheck | [pholser/junit-quickcheck](https://github.com/pholser/junit-quickcheck) | `master` | [`de9f5d7`](https://github.com/pholser/junit-quickcheck/tree/de9f5d75314d0cf9b703f625ae24a4ac598f56a7) | 2024-08-19 | `core/src/main/java` | 73 | 4,285 |
 | JUNG | [jrtom/jung](https://github.com/jrtom/jung) | `master` | [`75fa234`](https://github.com/jrtom/jung/tree/75fa234820e4f65f7c2167855c32783cdbbe9c71) | 2026-11-08 | `jung-algorithms/src/main/java` | 95 | 6,599 |
 | jsprit | [graphhopper/jsprit](https://github.com/graphhopper/jsprit) | `master` | [`da13281`](https://github.com/graphhopper/jsprit/tree/da13281b178f0c3c128763a718d87674db53fd6a) | 2026-11-19 | `jsprit-core/src/main/java` | 349 | 22,324 |
 | Hipparchus | [Hipparchus-Math/hipparchus](https://github.com/Hipparchus-Math/hipparchus) | `develop` | [`5d9a97e`](https://github.com/Hipparchus-Math/hipparchus/tree/5d9a97eed55d1b2d65d833a38d8c2adb8d9eddbf) | 2026-11-28 | `hipparchus-core/src/main/java` | 524 | 67,759 |
@@ -71,7 +70,7 @@ checked. For commons-math this is `commons-math-legacy`, the successor of
 | CDK | [cdk/cdk](https://github.com/cdk/cdk) | `main` | [`12bb71f`](https://github.com/cdk/cdk/tree/12bb71f4c256d691627442484dccb406de3305f3) | 2026-11-26 | `base/standard/src/main/java` | 94 | 13,567 |
 | Symja | [axkr/symja_android_library](https://github.com/axkr/symja_android_library) | `master` | [`034c6ab`](https://github.com/axkr/symja_android_library/tree/034c6ab38ccfcfce5a3e9aed77207e1dcc91c058) | 2026-12-01 | `symja_android_library/matheclipse-core/src/main/java` | 1,950 | 630,293 |
 | Netty | [netty/netty](https://github.com/netty/netty) | `4.2` | [`c1cba1f`](https://github.com/netty/netty/tree/c1cba1f5445f030adec9a4f89d8ce2aa4d5a021a) | 2026-12-01 | `common/src/main/java` | 208 | 21,320 |
-| **Total** | | | | | | **4,695** | **863,946** |
+| **Total** | | | | | | **4,622** | **859,661** |
 
 Code lines are non-blank, non-comment lines of Java, counted by `scc`.
 `./run.sh count <subject>` prints the files, the code lines and the counts of
@@ -88,7 +87,7 @@ lines), commons-math's `commons-math-core`, `commons-math-legacy-core` and
 modules of JDK classes, which JDK 25 has, so they are not needed; its
 primitive collections (4k lines) are generated from templates by its build.
 
-Symja and Netty were added after the other seven, as candidates found earlier
+Symja and Netty were added after the other six, as candidates found earlier
 but not yet run. Symja is a maintained library with the bug pattern. Netty is
 the only candidate with a `Random` subclass that throws in `setSeed` that is
 maintained and builds with Maven (the others are Quasar, NetLogo and Nacos).
@@ -101,7 +100,6 @@ that resolves every call (it is not a text search). Per-site lists are in
 
 | Subject | `setSeed` call sites | `Random` subclasses | Calls of `ThreadLocalRandom.current()` or `Random.from` | Declarations of type `Random` |
 |---|---:|---:|---:|---:|
-| junit-quickcheck | 2 | 0 | 0 | 4 |
 | JUNG | 2 | 0 | 0 | 17 |
 | jsprit | 2 | 0 | 0 | 48 |
 | Hipparchus | 3 | 1 | 1 | 3 |
@@ -110,7 +108,7 @@ that resolves every call (it is not a text search). Per-site lists are in
 | CDK | 3 | 1 | 0 | 7 |
 | Symja | 4 | 1 | 7 | 159 |
 | Netty | 0 | 1 | 7 | 9 |
-| **Total** | **17** | **5** | **15** | **253** |
+| **Total** | **15** | **5** | **15** | **249** |
 
 - **`setSeed` call sites:** calls of `java.util.Random.setSeed(long)` or an
   override of it. These are the only places the checker can report
@@ -138,7 +136,6 @@ that resolves every call (it is not a text search). Per-site lists are in
 
 | Subject | Warnings, unannotated | Resolved by annotations | Annotations added | True positives | False positives |
 |---|---:|---:|---:|---:|---:|
-| junit-quickcheck | 2 | 0 | 0 | 1 | 1 |
 | JUNG | 2 | 0 | 0 | 2 | 0 |
 | jsprit | 2 | 1 | 1 | 1 | 0 |
 | Hipparchus | 3 | 0 | 0 | 3 | 0 |
@@ -147,15 +144,15 @@ that resolves every call (it is not a text search). Per-site lists are in
 | CDK | 2 | 1 | 1 | 1 | 0 |
 | Symja | 4 | 0 | 0 | 2 | 2 |
 | Netty | 1 | 0 | 0 | 0 | 1 |
-| **Total** | **19** | **2** | **2** | **11** | **6** |
+| **Total** | **17** | **2** | **2** | **10** | **5** |
 
 Line numbers below are those of the unmodified commits.
 
-- **`setSeed` call sites with no warning (1 of 17):** CDK
+- **`setSeed` call sites with no warning (1 of 15):** CDK
   `FingerprinterTool.java:161`, which calls `setSeed` on a local variable
   initialized with `new Random(...)`.
-- **Time per checker run** (javac with the checker, `-proc:only`): 4 s to
-  18 s for every subject but Symja, which takes 378 s. A full compilation of
+- **Time per checker run** (javac with the checker, `-proc:only`): 5 s to
+  17 s for every subject but Symja, which takes 378 s. A full compilation of
   Symja without the checker took 26 s (measured once, on commit `2db86e7`, five
   days later), so on Symja the checker costs about 15 times as much as javac.
   javac alone was not measured on the others.
@@ -171,14 +168,13 @@ Each is on a `Random` that is seedable no matter what a client does.
 
 Each changed file also gets one `import` line. The diffs are in `annotations/`.
 
-### True positives (11)
+### True positives (10)
 
 Each of these warnings is about a `Random` that a client passed in. No true
 annotation resolves it.
 
 | Subject | Warning at | The client supplies the `Random` through | Client calls until the throw |
 |---|---|---|---:|
-| junit-quickcheck | `SourceOfRandomness.java:70` | `SourceOfRandomness(Random)` | 1 |
 | jsprit | `RandomNumberGeneration.java:45` | `RandomNumberGeneration.reset(Random)` | 1 |
 | JUNG | `KleinbergSmallWorld.java:91`, in `Builder.random(Random)` | `KleinbergSmallWorld.Builder.random(Random)` | 1 |
 | JUNG | `KleinbergSmallWorld.java:81`, in `Builder.randomSeed(long)` | `KleinbergSmallWorld.Builder.random(Random)` | 2 |
@@ -202,22 +198,21 @@ annotation resolves it.
     exception: `EvalEngine`'s evaluation loop catches every
     `UnsupportedOperationException`, prints its message (`SeedRandom: null`)
     and aborts the evaluation.
-- **11 warnings, 7 public entry points, 7 classes.** Hipparchus has three
+- **10 warnings, 6 public entry points, 6 classes.** Hipparchus has three
   warnings (the `int`, `long` and `int[]` overloads of `setSeed`) behind one
   entry point; JUNG and Symja have two each.
-- **Not documented.** The Javadoc of six of the seven entry points says
+- **Not documented.** The Javadoc of five of the six entry points says
   nothing about `setSeed` (for example JUNG's "Specifies the random number
   generator to use"); jsprit's `reset(Random)` has no Javadoc.
 - **Not reported.** None of this has been reported to the maintainers, and
   whether they already know is unchecked. A Sourcegraph search for clients
   that pass `ThreadLocalRandom.current()` or `Random.from(` directly found
-  none; it covered four of the seven entry points (not jsprit's `reset`,
+  none; it covered three of the six entry points (not jsprit's `reset`,
   JUNG's `Builder.random` or Symja's `setRandom`).
-- **Two kinds.** For junit-quickcheck, jsprit and JUNG's `:91`, one client
-  call throws. For the others, the client supplies the `Random` in one call
-  and a later call reseeds it. Hipparchus's `JDKRandomGenerator` is an
-  adaptor: the maintainers might consider a thrown exception from the wrapped
-  `Random` to be intended.
+- **Two kinds.** For jsprit and JUNG's `:91`, one client call throws. For the
+  others, the client supplies the `Random` in one call and a later call
+  reseeds it. Hipparchus's `JDKRandomGenerator` is an adaptor: the maintainers
+  might consider a thrown exception from the wrapped `Random` to be intended.
 
 ### Suggested fix
 
@@ -228,35 +223,12 @@ Fix: state it in the Javadoc and write `@SettableSeed` on the parameter and the
 field that stores it, so that the checker reports the client that passes an
 unseedable `Random`.
 
-Checked on junit-quickcheck's latest release only: with both annotations, its
-two warnings are no longer reported, and a client calling
-`new SourceOfRandomness(ThreadLocalRandom.current())` gets `[argument]`.
-
 Alternative where the library reseeds through its own method (JUNG's
 `randomSeed`, MOEA Framework, CDK, Symja's `EvalEngine.setSeed`):
 `random = new Random(seed)` instead of `random.setSeed(seed)`. It drops the
 client's generator and changes the semantics.
 
-### False positives (6)
-
-**junit-quickcheck `SourceOfRandomness.java:187`.**
-
-```java
-public void setSeed(long seed) {
-    this.seed = seed;
-    delegate.setSeed(seed);   // line 187
-}
-```
-
-This call cannot throw. The field `delegate` is final, and the only
-constructor calls `delegate.setSeed` (line 70, a true positive) before it
-returns, so no instance holds a delegate that rejects `setSeed`. The checker
-does not know this, because the field's type is `@MaybeSettableSeed`.
-
-Writing `@SettableSeed` on the field removes this warning, but the checker then
-reports the constructor's `this.delegate = delegate;` (line 69, `assignment`)
-in its place, because the constructor's parameter is client-supplied. The
-annotation trades one warning for another, so it was not added.
+### False positives (5)
 
 **Symja `EvalEngine.java:1247` and `:2004`.**
 
@@ -276,8 +248,8 @@ public synchronized EvalEngine copyInit() {
 Neither call can throw: in the constructor, and on an engine just created,
 `fRandom` still holds its initializer's `new Random()`. The checker does not
 know this, because `setRandom(Random)` can store any `Random` in the field, so
-its type is `@MaybeSettableSeed`. As in junit-quickcheck, `@SettableSeed` on
-the field would be false.
+its type is `@MaybeSettableSeed`. `@SettableSeed` on the field would be
+false.
 
 **commons-math `AbstractListChromosome.java:62`.**
 
@@ -360,14 +332,13 @@ unneeded; below `@NotNull` it causes `[type.anno.before.decl.anno]`.
   repository, Maven resolves them from the reactor, which it does only once
   the build has reached the compile phase; `setup.sh` runs the phases up to
   `test-compile` with compilation skipped.
-- **No compile problems.** All nine compiled with JDK 25 with no error, once
+- **No compile problems.** All eight compiled with JDK 25 with no error, once
   the unreleased modules and Netty's generated source were on javac's source
   path.
 - **Few checker runs.** At the releases, two per subject (one unannotated, one
   after adding annotations), except Netty, whose suppression needed three
   placements. Moving to the December 1 commits, the patches of jsprit,
   Hipparchus, CDK, Symja and Netty applied unchanged; JUNG's was rewritten,
-  junit-quickcheck's needed one hunk moved past a new `@SuppressFBWarnings`,
   commons-math's moved to the new module, and MOEA Framework's gained one
   suppression.
 
@@ -391,7 +362,7 @@ What needed thought:
 
 The same procedure, run on each subject's latest release, is on the branch
 [`latest-releases`](https://github.com/YukiYang31/randomSetSeed-eval/tree/latest-releases).
-There the checker reported 25 warnings: 14 true positives, 5 false positives
+There the checker reported 23 warnings: 13 true positives, 4 false positives
 and 6 resolved by 5 annotations. By December 1, 5 of those true positives are
 gone: JUNG's 2 (`KleinbergSmallWorldGenerator` was removed, and
 `WeightedChoice` no longer reseeds the client's `Random`) and commons-math's
@@ -405,7 +376,6 @@ Line numbers in the table are those of the release.
 
 | Subject | Release | Release date | Warnings at the release | By December 1 |
 |---|---|---|---:|---|
-| junit-quickcheck | [`junit-quickcheck-1.0`](https://github.com/pholser/junit-quickcheck/tree/junit-quickcheck-1.0) | 2020-11-21 | 2 | Both remain: the true positive `:66` is now `:70`, the false positive `:183` is `:187`. |
 | JUNG | [`jung-2.1.1`](https://github.com/jrtom/jung/tree/jung-2.1.1) | 2016-09-07 | 4 | All four gone: both true positives and both resolved by annotations. Two new true positives. |
 | jsprit | [`v2.0.0`](https://github.com/graphhopper/jsprit/tree/v2.0.0) | 2026-03-27 | 2 | Both remain; the file is unchanged. |
 | Hipparchus | [`5.0`](https://github.com/Hipparchus-Math/hipparchus/tree/5.0) | 2026-11-24 | 3 | All three true positives remain; the file is unchanged. |
@@ -417,13 +387,13 @@ Line numbers in the table are those of the release.
 
 ## Limitations of this run
 
-- **Small.** 17 call sites in 864k lines; the counts cannot be large in this
+- **Small.** 15 call sites in 860k lines; the counts cannot be large in this
   domain.
 - **Dominated by one subject.** Symja is 73% of the lines checked and 13 of
   the 16 minutes of `./run-all.sh`.
-- **One artifact per repository.** Other modules (for example junit-quickcheck
-  `generators`, `hipparchus-stat`, the other JUNG, CDK and Netty modules, and
-  the modules on the source path) and all tests were not checked.
+- **One artifact per repository.** Other modules (for example
+  `hipparchus-stat`, the other JUNG, CDK and Netty modules, and the modules on
+  the source path) and all tests were not checked.
 - **Three files partly unchecked.** The checker crashed in jsprit
   `HardActivityLevelConstraintManager.java`, Netty `CleanerJava24Linker.java`
   and Symja `sympy/core/strategies/Core.java`, leaving 265 lines (0.03%)

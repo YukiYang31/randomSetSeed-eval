@@ -1,6 +1,6 @@
-# RandomSetSeed Checker: evaluation on nine libraries
+# RandomSetSeed Checker: evaluation on eight libraries
 
-This repository runs the RandomSetSeed Checker on nine open-source Java
+This repository runs the RandomSetSeed Checker on eight open-source Java
 libraries and records what it reports.
 
 ## The checker
@@ -35,7 +35,7 @@ variable `CF` to use another location.
 ./run-all.sh
 ```
 
-This fetches the nine libraries at fixed commits, counts and type-checks each
+This fetches the eight libraries at fixed commits, counts and type-checks each
 one, and rewrites `summary.csv` and every file in `results/`. If the run
 reproduces, `git status` shows no change afterwards, except in the
 `GitHub stars` and `last commit` columns of `summary.csv`: these are read from
@@ -79,7 +79,7 @@ These decide nothing. They can be read and rerun.
 
 | Path | Contents |
 |---|---|
-| `subjects.txt` | The nine libraries: repository, default branch, commit (the branch's last commit on or before 2026-12-01), the directory that is checked, and how to resolve its classpath |
+| `subjects.txt` | The eight libraries: repository, default branch, commit (the branch's last commit on or before 2026-12-01), the directory that is checked, and how to resolve its classpath |
 | `setup.sh` | Fetches each library at its commit and resolves its classpath. Where the checked module depends on unreleased modules of the same repository (JUNG, commons-math, CDK, Symja, Netty), those modules are left off the classpath; `run.sh` compiles them from source, except Netty's, which stub JDK classes that JDK 25 has. |
 | `run.sh` | `count` describes one library; `check` runs the checker on it |
 | `run-all.sh` | Runs the two scripts above on every library and writes `summary.csv` |
