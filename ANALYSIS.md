@@ -175,14 +175,14 @@ annotation resolves it.
 
 | Subject | Warning at | The client supplies the `Random` through | Client calls until the throw |
 |---|---|---|---:|
-| jsprit | `RandomNumberGeneration.java:45` | `RandomNumberGeneration.reset(Random)` | 1 |
-| JUNG | `KleinbergSmallWorld.java:91`, in `Builder.random(Random)` | `KleinbergSmallWorld.Builder.random(Random)` | 1 |
-| JUNG | `KleinbergSmallWorld.java:81`, in `Builder.randomSeed(long)` | `KleinbergSmallWorld.Builder.random(Random)` | 2 |
-| Hipparchus | `JDKRandomGenerator.java:76`, `:82`, `:88` | `JDKRandomGenerator(Random)` | 2 |
-| MOEA Framework | `PRNG.java:66` | `PRNG.setRandom(Random)` | 2 |
-| CDK | `RandomNumbersTool.java:64` | `RandomNumbersTool.setRandom(Random)` | 2 |
-| Symja | `EvalEngine.java:7818`, in `EvalEngine.setSeed(long)` | `EvalEngine.setRandom(Random)` | 2 |
-| Symja | `RandomFunctions.java:1469`, in the built-in `SeedRandom` | `EvalEngine.setRandom(Random)` | 2 |
+| jsprit | [`RandomNumberGeneration.java:45`](https://github.com/graphhopper/jsprit/blob/da13281b178f0c3c128763a718d87674db53fd6a/jsprit-core/src/main/java/com/graphhopper/jsprit/core/util/RandomNumberGeneration.java#L45) | `RandomNumberGeneration.reset(Random)` | 1 |
+| JUNG | [`KleinbergSmallWorld.java:91`](https://github.com/jrtom/jung/blob/75fa234820e4f65f7c2167855c32783cdbbe9c71/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java#L91), in `Builder.random(Random)` | `KleinbergSmallWorld.Builder.random(Random)` | 1 |
+| JUNG | [`KleinbergSmallWorld.java:81`](https://github.com/jrtom/jung/blob/75fa234820e4f65f7c2167855c32783cdbbe9c71/jung-algorithms/src/main/java/edu/uci/ics/jung/algorithms/generators/random/KleinbergSmallWorld.java#L81), in `Builder.randomSeed(long)` | `KleinbergSmallWorld.Builder.random(Random)` | 2 |
+| Hipparchus | [`JDKRandomGenerator.java:76`](https://github.com/Hipparchus-Math/hipparchus/blob/5d9a97eed55d1b2d65d833a38d8c2adb8d9eddbf/hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java#L76), [`:82`](https://github.com/Hipparchus-Math/hipparchus/blob/5d9a97eed55d1b2d65d833a38d8c2adb8d9eddbf/hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java#L82), [`:88`](https://github.com/Hipparchus-Math/hipparchus/blob/5d9a97eed55d1b2d65d833a38d8c2adb8d9eddbf/hipparchus-core/src/main/java/org/hipparchus/random/JDKRandomGenerator.java#L88) | `JDKRandomGenerator(Random)` | 2 |
+| MOEA Framework | [`PRNG.java:66`](https://github.com/MOEAFramework/MOEAFramework/blob/152c6287435c7539c7cf84b8917f204c76dc8d8c/src/org/moeaframework/core/PRNG.java#L66) | `PRNG.setRandom(Random)` | 2 |
+| CDK | [`RandomNumbersTool.java:64`](https://github.com/cdk/cdk/blob/12bb71f4c256d691627442484dccb406de3305f3/base/standard/src/main/java/org/openscience/cdk/math/RandomNumbersTool.java#L64) | `RandomNumbersTool.setRandom(Random)` | 2 |
+| Symja | [`EvalEngine.java:7818`](https://github.com/axkr/symja_android_library/blob/034c6ab38ccfcfce5a3e9aed77207e1dcc91c058/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/eval/EvalEngine.java#L7818), in `EvalEngine.setSeed(long)` | `EvalEngine.setRandom(Random)` | 2 |
+| Symja | [`RandomFunctions.java:1469`](https://github.com/axkr/symja_android_library/blob/034c6ab38ccfcfce5a3e9aed77207e1dcc91c058/symja_android_library/matheclipse-core/src/main/java/org/matheclipse/core/builtin/RandomFunctions.java#L1469), in the built-in `SeedRandom` | `EvalEngine.setRandom(Random)` | 2 |
 
 - **Each call throws.** `reproduce/run.sh` compiles a small client per
   subject, `reproduce/<subject>/Repro.java`, with the checked commit's source,
