@@ -19,7 +19,6 @@
 # source path       Directories, separated by ':', that are compiled with the source directory
 #                   but neither counted nor checked: the source of those unreleased modules, and
 #                   Netty's generated source.
-junit-quickcheck|pholser/junit-quickcheck|junit-quickcheck-1.0|a238b138561bd7e613d95f434da3286d74bc550c|core|core/src/main/java
 jung|jrtom/jung|jung-2.1.1|8fcad72ea3023132fb4ddf904d230bc7096ac637|jung-algorithms|jung-algorithms/src/main/java
 jsprit|graphhopper/jsprit|v2.0.0|cc979d6542db87b55877ff1cf37c50d649b2c064|jsprit-core|jsprit-core/src/main/java
 hipparchus|Hipparchus-Math/hipparchus|5.0|3d7453207292e93c81fe737abb3a47491fa5a773|hipparchus-core|hipparchus-core/src/main/java
